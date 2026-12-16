@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #101c29;
+  --color-navy-900: #172532;
+  --color-navy-850: #1c2d3a;
+  --color-navy-800: #263744;
+  --color-navy-700: #354653;
+  --color-navy-600: #495966;
+  --color-navy-500: #63727c;
+
+  --color-white: #f8fafc;
+
+  --color-gold-200: #e8eff7;
+  --color-gold-300: #cfdceb;
+  --color-gold-400: #a8bfd6;
+  --color-gold-500: #7f9bb8;
+  --color-gold-600: #587594;
+  --color-gold-700: #38526e;
+
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e5ebf2;
+  --color-slate-300: #c5d0dc;
+  --color-slate-400: #93a3b5;
+  --color-slate-500: #697b8e;
+  --color-slate-600: #4b5d70;
+
+  --font-outfit: "Manrope", Arial, sans-serif;
+  --font-poppins: "Manrope", Arial, sans-serif;
+}
+
+
+  * {
+    font-family: var(--font-outfit);
+    box-sizing: border-box;
+  }
+
+  html {
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  body {
+    background-color: #101c29;
+    color: #f8fafc;
+    overflow-x: clip;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Hide scrollbars while preserving smooth scroll */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar,
+  ::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+
+@keyframes kenburnsSlow {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  100% {
+    transform: scale3d(1.07, 1.07, 1);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+.animate-kenburns {
+  animation: kenburnsSlow 14s ease-in-out infinite alternate;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.animate-float-slow {
+  animation: floatGentle 6s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: pulseGlow 5s ease-in-out infinite;
+}

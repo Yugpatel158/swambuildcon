@@ -1,0 +1,364 @@
+.luxury-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse 70% 56% at 50% 45%, #17283a 0%, #0d1824 54%, #060c13 100%);
+  color: #cfdceb;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(207, 220, 235, 0.34);
+  box-shadow: 0 32px 80px rgba(3, 7, 12, 0.85);
+}
+
+/* Tactile fine grain overlay */
+.splash-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Faint architectural colonnade lines */
+.splash-pillars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(25% - 1px),
+    rgba(207, 220, 235, 0.035) 25%,
+    transparent calc(25% + 1px),
+    transparent calc(50% - 1px),
+    rgba(207, 220, 235, 0.04) 50%,
+    transparent calc(50% + 1px),
+    transparent calc(75% - 1px),
+    rgba(207, 220, 235, 0.035) 75%,
+    transparent calc(75% + 1px)
+  );
+}
+
+/* Soft zenith ambient light */
+.splash-zenith-glow {
+  position: absolute;
+  top: -14%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92vw, 820px);
+  height: 48vh;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 24%,
+    rgba(168, 191, 214, 0.14) 0%,
+    rgba(127, 155, 184, 0.045) 48%,
+    transparent 74%
+  );
+}
+
+/* Double-matted editorial hairline frame */
+.splash-frame {
+  position: absolute;
+  inset: clamp(14px, 2.8vw, 32px);
+  border: 1px solid rgba(207, 220, 235, 0.11);
+  pointer-events: none;
+}
+
+.splash-inner-frame {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(207, 220, 235, 0.045);
+  pointer-events: none;
+}
+
+.splash-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(232, 239, 247, 0.46);
+  border-style: solid;
+  border-width: 0;
+}
+
+.splash-corner--tl {
+  top: -1px;
+  left: -1px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.splash-corner--tr {
+  top: -1px;
+  right: -1px;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.splash-corner--bl {
+  bottom: -1px;
+  left: -1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.splash-corner--br {
+  bottom: -1px;
+  right: -1px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* Top metadata bar */
+.splash-top-meta {
+  position: absolute;
+  top: clamp(34px, 5.5vw, 62px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(207, 220, 235, 0.72);
+  padding: 0 28px;
+}
+
+.splash-dot {
+  width: 4px;
+  height: 4px;
+  transform: rotate(45deg);
+  background: rgba(207, 220, 235, 0.72);
+}
+
+/* Centerpiece stage */
+.splash-center {
+  position: relative;
+  z-index: 2;
+  width: min(86%, 520px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.splash-emblem-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 20px 28px;
+}
+
+.splash-halo {
+  position: absolute;
+  width: clamp(240px, 44vw, 380px);
+  height: clamp(140px, 24vw, 210px);
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(168, 191, 214, 0.16) 0%,
+    rgba(127, 155, 184, 0.05) 52%,
+    transparent 74%
+  );
+}
+
+.splash-ring-outer {
+  position: absolute;
+  width: clamp(216px, 36vw, 312px);
+  height: clamp(216px, 36vw, 312px);
+  border-radius: 9999px;
+  border: 1px dashed rgba(207, 220, 235, 0.11);
+  pointer-events: none;
+}
+
+.splash-ring-inner {
+  position: absolute;
+  width: clamp(190px, 31vw, 272px);
+  height: clamp(190px, 31vw, 272px);
+  border-radius: 9999px;
+  border: 1px solid rgba(207, 220, 235, 0.12);
+  pointer-events: none;
+}
+
+.splash-ring-tick {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: rgba(232, 239, 247, 0.42);
+}
+
+.splash-ring-tick--top {
+  top: -4px;
+}
+
+.splash-ring-tick--bottom {
+  bottom: -4px;
+}
+
+.splash-logo-mask {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 12px;
+}
+
+.splash-logo-mask img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: clamp(190px, 35vw, 290px);
+  height: auto;
+  max-height: 102px;
+  object-fit: contain;
+  margin: auto;
+  user-select: none;
+}
+
+/* Ornate horizontal rule with center precision diamond */
+.splash-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 220px;
+  margin: 14px auto 18px;
+}
+
+.splash-rule-line {
+  flex: 1;
+  height: 1px;
+}
+
+.splash-rule-line--left {
+  transform-origin: right;
+  background: linear-gradient(90deg, transparent 0%, rgba(168, 191, 214, 0.68) 100%);
+}
+
+.splash-rule-line--right {
+  transform-origin: left;
+  background: linear-gradient(90deg, rgba(168, 191, 214, 0.68) 0%, transparent 100%);
+}
+
+.splash-diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(232, 239, 247, 0.9);
+  background: rgba(207, 220, 235, 0.28);
+  box-shadow: 0 0 12px rgba(207, 220, 235, 0.45);
+  flex-shrink: 0;
+}
+
+/* Micro kicker above page title */
+.splash-kicker {
+  display: block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: rgba(168, 191, 214, 0.72);
+  margin-bottom: 6px;
+}
+
+/* Page name heading */
+.splash-page-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+  letter-spacing: 0.08em;
+  line-height: 1.08;
+  color: #f8fafc;
+  text-shadow: 0 4px 20px rgba(4, 9, 15, 0.45);
+  margin: 0;
+}
+
+/* Symmetrical center-out hairline progress */
+.splash-progress-wrap {
+  margin-top: 28px;
+  width: min(76vw, 236px);
+}
+
+.splash-progress-track {
+  width: 100%;
+  height: 1px;
+  background: rgba(207, 220, 235, 0.14);
+  overflow: hidden;
+}
+
+.splash-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+  background: linear-gradient(90deg, #587594 0%, #f8fafc 50%, #587594 100%);
+  box-shadow: 0 0 12px rgba(232, 239, 247, 0.55);
+}
+
+.splash-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(168, 191, 214, 0.65);
+}
+
+.splash-progress-pct {
+  font-variant-numeric: tabular-nums;
+  color: rgba(232, 239, 247, 0.88);
+}
+
+/* Bottom caption */
+.splash-caption {
+  position: absolute;
+  bottom: clamp(34px, 5.5vw, 62px);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  text-align: center;
+  color: rgba(207, 220, 235, 0.72);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 0 28px;
+}
+
+.splash-caption-sep {
+  width: 22px;
+  height: 1px;
+  background: rgba(168, 191, 214, 0.45);
+}
+
+@media (max-width: 560px) {
+  .splash-top-meta {
+    font-size: 8.5px;
+    letter-spacing: 0.24em;
+    gap: 10px;
+  }
+
+  .splash-caption {
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    gap: 10px;
+  }
+
+  .splash-ring-outer {
+    width: 204px;
+    height: 204px;
+  }
+
+  .splash-ring-inner {
+    width: 178px;
+    height: 178px;
+  }
+}
