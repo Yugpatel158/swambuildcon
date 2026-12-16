@@ -99,18 +99,18 @@ const HeroHome = () => {
         >
           <Link
             to={currentSlide.slug === "signet" ? "/signet" : `/projects/${currentSlide.slug}`}
-            className="swam-btn-primary w-full sm:w-auto h-[50px] sm:h-[52px] px-7 text-xs sm:text-[13px] rounded-full group"
+            className="swam-btn-primary w-full sm:w-auto min-h-[50px] sm:min-h-[52px] py-3 px-7 text-xs sm:text-[13px] rounded-full group"
           >
             <span>Explore {currentSlide.projectName}</span>
-            <FiArrowRight className="w-4 h-4 text-navy-950 transition-transform duration-200 group-hover:translate-x-1" />
+            <FiArrowRight className="w-4 h-4 text-navy-950 shrink-0 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
           <button
             type="button"
             onClick={() => setVideoModalOpen(true)}
-            className="swam-btn-secondary w-full sm:w-auto h-[50px] sm:h-[52px] px-6 text-xs sm:text-[13px] rounded-full group"
+            className="swam-btn-secondary w-full sm:w-auto min-h-[50px] sm:min-h-[52px] py-3 px-6 text-xs sm:text-[13px] rounded-full group"
           >
-            <span className="w-7 h-7 rounded-full bg-gold-400/15 border border-gold-400/35 group-hover:bg-gold-400 group-hover:border-gold-400 text-gold-300 group-hover:text-navy-950 flex items-center justify-center transition-colors">
+            <span className="w-7 h-7 shrink-0 rounded-full bg-gold-400/15 border border-gold-400/35 group-hover:bg-gold-400 group-hover:border-gold-400 text-gold-300 group-hover:text-navy-950 flex items-center justify-center transition-colors">
               <FiPlay className="w-3.5 h-3.5 ml-0.5" />
             </span>
             <span>Watch Drone Tour</span>
@@ -120,7 +120,7 @@ const HeroHome = () => {
 
       {/* Bottom Stats Bar (Hidden above the fold, revealed on scroll) */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-6 sm:py-8 flex-grow flex items-center">
-        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-slate-300">
+        <div className="w-full grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-6 text-slate-300">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-navy-900/80 border border-gold-500/20 flex items-center justify-center text-gold-400 shrink-0">
               <FiAward className="w-4 h-4 sm:w-5 sm:h-5" />

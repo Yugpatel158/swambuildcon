@@ -228,7 +228,7 @@ const NavigationBar = () => {
       <div
         className={`lg:hidden transition-all duration-300 ease-in-out overflow-y-auto ${
           mobileMenuOpen
-            ? "max-h-[85vh] opacity-100 border-b border-navy-800/90 bg-navy-950/98 backdrop-blur-2xl"
+            ? "max-h-[calc(100svh-4.25rem)] opacity-100 border-b border-navy-800/90 bg-navy-950/98 backdrop-blur-2xl"
             : "max-h-0 opacity-0 pointer-events-none invisible"
         }`}
       >

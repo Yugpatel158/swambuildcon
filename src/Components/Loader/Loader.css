@@ -362,3 +362,32 @@
     height: 178px;
   }
 }
+
+@media (max-height: 600px) {
+  .splash-top-meta,
+  .splash-caption {
+    display: none;
+  }
+
+  .splash-emblem-stage {
+    padding: 10px 20px;
+  }
+
+  .splash-ring-outer {
+    width: 172px;
+    height: 172px;
+  }
+
+  .splash-ring-inner {
+    width: 148px;
+    height: 148px;
+  }
+
+  .splash-ornament {
+    margin: 8px auto 10px;
+  }
+
+  .splash-progress-wrap {
+    margin-top: 16px;
+  }
+}

@@ -26,9 +26,9 @@ const Signet = () => {
   }, []);
 
   return (
-    <div className="bg-navy-950 min-h-screen text-white pt-24">
+    <div className="bg-navy-950 min-h-screen text-white pt-20 sm:pt-24 overflow-x-clip">
       {/* Hero Banner */}
-      <div className="relative min-h-[55vh] flex items-end pb-16 overflow-hidden">
+      <div className="relative min-h-[42vh] sm:min-h-[55vh] flex items-end pt-16 pb-10 sm:pb-16 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url('/Images/projectsImages/Image1.jpg')` }}
@@ -54,8 +54,8 @@ const Signet = () => {
       </div>
 
       {/* Overview & Amenities Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 sm:mb-16">
           <div className="lg:col-span-8">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white mb-4">
               Innovatively Designed Residences with Expansive Balconies

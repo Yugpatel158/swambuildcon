@@ -22,14 +22,14 @@ const ProjectDetail = () => {
           to="/projects"
           className="swam-btn-primary px-6 py-3 rounded-full text-xs"
         >
-          Back to Projects
+          <span>Back to Projects</span>
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="bg-navy-950 min-h-screen pt-24 pb-24 text-white">
+    <div className="bg-navy-950 min-h-screen pt-20 sm:pt-24 pb-16 sm:pb-24 text-white overflow-x-clip">
       {/* Project Hero */}
       <section className="relative min-h-[42vh] sm:min-h-[50vh] lg:min-h-[60vh] flex items-end pt-20 pb-12 sm:pb-16 overflow-hidden">
         <div

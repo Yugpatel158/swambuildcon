@@ -73,14 +73,14 @@ export default function ProjectCard({ project, index = 0 }) {
       </div>
 
       {/* Footer Actions */}
-      <div className="px-6 sm:px-7 py-4 border-t border-white/10 bg-navy-950/50 flex items-center justify-between gap-3">
+      <div className="px-5 sm:px-7 py-4 border-t border-white/10 bg-navy-950/50 flex flex-wrap items-center justify-between gap-3">
         {hasDetails ? (
           <Link
             to={detailPath}
             className="swam-btn-outline rounded-full !pl-4 !pr-1.5 !py-1.5 text-[11px] group/btn"
           >
             <span>Explore Project</span>
-            <span className="w-7 h-7 rounded-full bg-gold-400/15 border border-gold-300/30 group-hover/btn:bg-navy-950 group-hover/btn:border-navy-950 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
+            <span className="w-7 h-7 shrink-0 rounded-full bg-gold-400/15 border border-gold-300/30 group-hover/btn:bg-navy-950 group-hover/btn:border-navy-950 group-hover/btn:text-white flex items-center justify-center transition-all duration-300">
               <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
             </span>
           </Link>

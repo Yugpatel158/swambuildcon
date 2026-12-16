@@ -124,7 +124,7 @@ const NewsPage = () => {
 
                 <span className="swam-btn-outline rounded-full !pl-4 !pr-1.5 !py-1.5 text-[11px]">
                   <span>Read Article</span>
-                  <span className="w-7 h-7 rounded-full bg-gold-400/15 border border-gold-300/30 flex items-center justify-center">
+                  <span className="w-7 h-7 shrink-0 rounded-full bg-gold-400/15 border border-gold-300/30 flex items-center justify-center">
                     <FiArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </span>
@@ -142,7 +142,7 @@ const NewsPage = () => {
               key={cat}
               type="button"
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 text-xs ${
+              className={`shrink-0 whitespace-nowrap px-5 py-2.5 text-xs ${
                 activeCategory === cat ? "swam-pill-active" : "swam-pill"
               }`}
             >
@@ -152,7 +152,7 @@ const NewsPage = () => {
         </div>
 
         {/* Articles Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mt-8 sm:mt-10">
           {restPosts.map((post, index) => (
             <article
               key={post.slug}
@@ -200,14 +200,14 @@ const NewsPage = () => {
                 </div>
               </div>
 
-              <div className="px-6 sm:px-7 py-4 border-t border-white/10 bg-navy-950/50 flex items-center justify-between">
+              <div className="px-5 sm:px-7 py-4 border-t border-white/10 bg-navy-950/50 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-slate-400">
                   {post.readTime || "3 min read"}
                 </span>
 
                 <span className="inline-flex items-center gap-2 pl-3.5 pr-1.5 py-1 rounded-full border border-gold-400/25 bg-navy-900/70 text-[11px] font-semibold uppercase tracking-wider text-gold-200 group-hover:bg-white group-hover:text-navy-950 group-hover:border-white transition-all duration-300">
                   <span>Explore</span>
-                  <span className="w-6 h-6 rounded-full bg-gold-400/15 group-hover:bg-navy-950/10 flex items-center justify-center">
+                  <span className="w-6 h-6 shrink-0 rounded-full bg-gold-400/15 group-hover:bg-navy-950/10 flex items-center justify-center">
                     <FiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </span>

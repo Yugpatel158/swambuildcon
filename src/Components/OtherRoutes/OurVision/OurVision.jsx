@@ -4,7 +4,7 @@ import ImageReveal from "../../Common/ImageReveal/ImageReveal";
 
 const OurVision = () => {
   return (
-    <section className="editorial-light py-20 lg:py-28 bg-navy-950">
+    <section className="editorial-light py-16 sm:py-20 lg:py-28 bg-navy-950 overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Text Content */}

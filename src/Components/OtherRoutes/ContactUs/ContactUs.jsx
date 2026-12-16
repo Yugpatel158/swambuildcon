@@ -90,7 +90,7 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="bg-navy-950 min-h-screen text-white">
+    <div className="bg-navy-950 min-h-screen text-white overflow-x-clip">
       <CommonHeader
         title="Get In Touch With SWAM Buildcon"
         backgroundImage="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1920&q=80"

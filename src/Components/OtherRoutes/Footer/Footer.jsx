@@ -96,7 +96,7 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section: Copyright & Developer Credit */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
           <div>
             © {currentYear} <span className="text-slate-200 font-medium">SWAM Buildcon</span>. All rights reserved.
           </div>
