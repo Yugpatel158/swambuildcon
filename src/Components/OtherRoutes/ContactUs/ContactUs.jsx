@@ -106,11 +106,11 @@ const ContactUs = () => {
           {/* Left Column: Contact Details */}
           <div className="lg:col-span-5 space-y-8" data-aos="fade-right">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-                <span className="w-6 h-[2px] bg-gold-400" />
+              <div className="swam-eyebrow mb-5">
+                <span className="swam-eyebrow-rule" />
                 DIRECT COMMUNICATION
               </div>
-              <h2 className="text-3xl sm:text-4xl font-light text-white mb-4">
+              <h2 className="swam-display swam-display-sm text-white mb-4">
                 Reach Out To Our Experts
               </h2>
               <p className="text-slate-300 font-light text-sm sm:text-base leading-relaxed">

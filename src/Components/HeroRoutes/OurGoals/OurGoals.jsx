@@ -31,16 +31,16 @@ const OurGoals = () => {
         <div className="text-center max-w-3xl mx-auto mb-14 lg:mb-18">
           <div
             data-aos="fade-up"
-            className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3"
+            className="swam-eyebrow mb-5"
           >
-            <span className="w-6 h-px bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
             <span>Our Purpose &amp; Ambition</span>
-            <span className="w-6 h-px bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
           <h2
             data-aos="fade-up"
             data-aos-delay="120"
-            className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight"
+            className="swam-display text-white"
           >
             Where Quality Meets <br />
             <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
@@ -128,16 +128,16 @@ const OurGoals = () => {
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div
             data-aos="fade-up"
-            className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3"
+            className="swam-eyebrow mb-5"
           >
-            <span className="w-6 h-px bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
             <span>Executive Leadership</span>
-            <span className="w-6 h-px bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
           <h2
             data-aos="fade-up"
             data-aos-delay="120"
-            className="text-3xl sm:text-4xl font-light text-white mb-4"
+            className="swam-display swam-display-sm text-white mb-4"
           >
             The Minds Behind The Vision
           </h2>

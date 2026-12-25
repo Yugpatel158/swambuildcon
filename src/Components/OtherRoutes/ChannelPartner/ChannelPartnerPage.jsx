@@ -170,16 +170,16 @@ const ChannelPartnerPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div
             data-aos="fade-up"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3"
+            className="swam-eyebrow mb-5"
           >
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
             STRATEGIC ALLIANCE
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
           <h1
             data-aos="fade-up"
             data-aos-delay="150"
-            className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight mb-4"
+            className="swam-display text-white mb-4"
           >
             Grow Your Business With{" "}
             <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
@@ -200,12 +200,12 @@ const ChannelPartnerPage = () => {
       {/* Benefits Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-            <span className="w-6 h-[2px] bg-gold-400" />
+          <div className="swam-eyebrow mb-5">
+            <span className="swam-eyebrow-rule" />
             PARTNER ADVANTAGES
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-light text-white">
+          <h2 className="swam-display swam-display-sm text-white">
             Why Top Brokers &amp; Agencies Choose SWAM
           </h2>
         </div>
@@ -239,12 +239,12 @@ const ChannelPartnerPage = () => {
       <section className="py-20 bg-navy-900/40 border-y border-navy-850">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-              <span className="w-6 h-[2px] bg-gold-400" />
+            <div className="swam-eyebrow mb-5">
+              <span className="swam-eyebrow-rule" />
               ONBOARDING PATHWAY
-              <span className="w-6 h-[2px] bg-gold-400" />
+              <span className="swam-eyebrow-rule" />
             </div>
-            <h2 className="text-3xl sm:text-4xl font-light text-white">
+            <h2 className="swam-display swam-display-sm text-white">
               How The Partnership Works
             </h2>
           </div>
@@ -258,7 +258,7 @@ const ChannelPartnerPage = () => {
                 className="p-6 rounded-2xl bg-navy-900/90 border border-navy-800 relative flex flex-col justify-between"
               >
                 <div>
-                  <span className="text-3xl font-mono font-bold text-gold-400 block mb-4">
+                  <span className="swam-numeral text-5xl text-gold-400 block mb-4">
                     {s.label}
                   </span>
                   <h3 className="text-xl font-bold text-white mb-2">{s.title}</h3>

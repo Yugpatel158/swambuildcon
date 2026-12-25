@@ -42,12 +42,12 @@ const ProjectDetail = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div data-aos="fade-up" className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-              <span className="w-6 h-[2px] bg-gold-400" />
+            <div className="swam-eyebrow mb-5">
+              <span className="swam-eyebrow-rule" />
               {project.category}
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight mb-4">
+            <h1 className="swam-display swam-display-xl text-white mb-4">
               {project.title}
             </h1>
 

@@ -24,25 +24,25 @@ const CommonHeader = ({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           {/* Left Title */}
-          <div className="max-w-2xl" data-aos="fade-up">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-              <span className="w-6 h-[2px] bg-gold-400" />
+          <div className="max-w-3xl" data-aos="fade-up">
+            <div className="swam-eyebrow mb-5">
+              <span className="swam-eyebrow-rule" />
               {pageName}
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight">
+            <h1 className="swam-display text-white">
               {title}
             </h1>
           </div>
 
           {/* Right Breadcrumbs */}
           <div data-aos="fade-up" data-aos-delay="150" className="md:text-right">
-            <nav className="inline-flex flex-wrap items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-navy-900/80 backdrop-blur-md border border-navy-800 text-xs sm:text-sm max-w-full">
+            <nav aria-label="Breadcrumb" className="inline-flex flex-wrap items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-navy-950/55 backdrop-blur-md border border-white/10 text-[10.5px] sm:text-[11px] uppercase tracking-[0.24em] max-w-full">
               {breadcrumb.map((item, index) => {
                 const isLast = index === breadcrumb.length - 1;
                 return (
                   <span key={index} className="inline-flex items-center gap-2">
                     {isLast ? (
-                      <span className="text-gold-400 font-medium">{item.name}</span>
+                      <span className="text-gold-300" aria-current="page">{item.name}</span>
                     ) : (
                       <>
                         <Link
@@ -51,7 +51,7 @@ const CommonHeader = ({
                         >
                           {item.name}
                         </Link>
-                        <span className="text-gold-500/60">/</span>
+                        <span className="w-3 h-px bg-gold-400/50" aria-hidden="true" />
                       </>
                     )}
                   </span>

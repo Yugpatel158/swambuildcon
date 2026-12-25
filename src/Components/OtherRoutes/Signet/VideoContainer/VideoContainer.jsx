@@ -20,12 +20,12 @@ const VideoContainer = () => {
     <section className="py-20 bg-navy-900/60 border-t border-navy-850">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-            <span className="w-6 h-[2px] bg-gold-400" />
+          <div className="swam-eyebrow mb-5">
+            <span className="swam-eyebrow-rule" />
             AERIAL PERSPECTIVE
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight">
+          <h2 className="swam-display text-white">
             Signet Drone Walkthrough
           </h2>
         </div>

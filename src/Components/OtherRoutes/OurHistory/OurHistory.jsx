@@ -79,15 +79,15 @@ const OurHistory = () => {
             <div className="lg:sticky lg:top-28">
               <div
                 data-aos="fade-up"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3"
+                className="swam-eyebrow mb-5"
               >
-                <span className="w-6 h-[2px] bg-gold-400" />
+                <span className="swam-eyebrow-rule" />
                 OUR PROVEN JOURNEY
               </div>
               <h2
                 data-aos="fade-up"
                 data-aos-delay="150"
-                className="text-3xl sm:text-4xl font-light text-white leading-tight mb-6"
+                className="swam-display swam-display-sm text-white leading-tight mb-6"
               >
                 Over Two Decades Of <br />
                 <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
@@ -136,7 +136,7 @@ const OurHistory = () => {
 
                 {/* Units Counter */}
                 <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t sm:border-t-0 pt-2 sm:pt-0 border-navy-800 shrink-0">
-                  <div className="text-xl sm:text-2xl font-extrabold text-gold-400 font-mono">
+                  <div className="swam-numeral text-3xl sm:text-4xl text-gold-400">
                     <AnimatedSummary text={item.unitSummary || "50+"} />
                   </div>
                   <span className="text-[10px] sm:text-[11px] tracking-widest uppercase text-slate-400 font-medium">

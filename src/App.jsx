@@ -21,6 +21,7 @@ import Signet from "./Components/OtherRoutes/Signet/Signet";
 import Loader from "./Components/Loader/Loader";
 import { projectsData } from "./Components/OtherRoutes/Projects/projectsData";
 import { useLightSurface } from "./hooks/useLightSurface";
+import { RouteReadyContext } from "./hooks/routeReady";
 
 const ROUTE_PAGE_NAMES = {
   "/": "Home",
@@ -92,7 +93,7 @@ function RouteExperience({ children, pageName }) {
         inert={showLoader || undefined}
         aria-hidden={showLoader || undefined}
       >
-        {children}
+        <RouteReadyContext.Provider value={!showLoader}>{children}</RouteReadyContext.Provider>
       </motion.div>
     </>
   );
@@ -132,8 +133,8 @@ function ScrollProgressLine() {
 function App() {
   useEffect(() => {
     AOS.init({
-      duration: 550,
-      offset: 40,
+      duration: 1000,
+      offset: 60,
       once: true,
       easing: "ease-out-cubic",
       disable: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,

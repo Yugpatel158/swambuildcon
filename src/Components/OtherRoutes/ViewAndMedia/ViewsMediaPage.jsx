@@ -73,16 +73,16 @@ const ViewsMediaPage = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div
             data-aos="fade-up"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3"
+            className="swam-eyebrow mb-5"
           >
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
             MEDIA &amp; VISUALS
-            <span className="w-6 h-[2px] bg-gold-400" />
+            <span className="swam-eyebrow-rule" />
           </div>
           <h1
             data-aos="fade-up"
             data-aos-delay="150"
-            className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight mb-4"
+            className="swam-display text-white mb-4"
           >
             Views &amp;{" "}
             <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">

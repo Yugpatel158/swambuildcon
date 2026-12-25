@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -26,8 +25,9 @@
   --color-slate-500: #697b8e;
   --color-slate-600: #4b5d70;
 
-  --font-outfit: "Manrope", Arial, sans-serif;
-  --font-poppins: "Manrope", Arial, sans-serif;
+  --font-outfit: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-poppins: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
 }
 
 
@@ -111,10 +111,11 @@
     justify-content:center;
     gap:0.7rem;
     max-width:100%;
-    font-weight:600;
-    letter-spacing:0.15em;
+    font-weight:500;
+    letter-spacing:0.2em;
     text-transform:uppercase;
     line-height:1.25;
+    font-feature-settings:"kern" 1;
     white-space:normal;
     text-align:center;
     user-select:none;

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { motion as Motion } from "framer-motion";
 import { FiChevronDown, FiMenu, FiX, FiPhoneCall } from "react-icons/fi";
 import BrandLogo from "../Common/BrandLogo/BrandLogo";
 import { useLightSurface } from "../../hooks/useLightSurface";
@@ -98,7 +99,7 @@ const NavigationBar = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="flex items-center group relative z-10 focus:outline-none"
+            className="flex items-center shrink-0 group relative z-10 focus:outline-none"
             aria-label="SWAM Buildcon Home"
           >
             <BrandLogo
@@ -108,7 +109,7 @@ const NavigationBar = () => {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+          <nav className="hidden lg:flex items-center gap-0" aria-label="Primary">
             {navigationLinks.map((link) => {
               const active = isLinkActive(link);
 
@@ -123,63 +124,67 @@ const NavigationBar = () => {
                 >
                   <Link
                     to={link.path}
-                    className={`flex items-center gap-1.5 px-2.5 xl:px-3 py-2 text-sm font-medium rounded-md transition-all duration-200 ${
+                    aria-current={active ? "page" : undefined}
+                    className={`nav-link relative isolate flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-full transition-colors duration-300 ${
                       isLightNav
                         ? active
-                          ? "text-navy-950 font-semibold"
-                          : "text-navy-900/80 hover:text-navy-950"
+                          ? "text-navy-950"
+                          : "text-navy-900/75 hover:text-navy-950 hover:bg-navy-950/[0.04]"
                         : active
-                          ? "text-white font-semibold"
-                          : "text-slate-300 hover:text-white hover:bg-navy-850/60"
+                          ? "text-white"
+                          : "text-slate-300 hover:text-white hover:bg-white/[0.05]"
                     }`}
                   >
+                    {/* Transparent glass pill on the open page — glides between links */}
+                    {active && (
+                      <Motion.span
+                        layoutId="nav-active-pill"
+                        aria-hidden="true"
+                        className={`absolute inset-0 -z-10 rounded-full backdrop-blur-md ${
+                          isLightNav
+                            ? "bg-navy-950/[0.06] border border-navy-950/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]"
+                            : "bg-white/[0.09] border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_6px_18px_-8px_rgba(4,9,15,0.6)]"
+                        }`}
+                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      />
+                    )}
                     <span>{link.name}</span>
                     {link.hasDropdown && (
                       <FiChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        className={`w-3 h-3 transition-transform duration-200 ${
                           activeDropdown === link.id
                             ? isLightNav
                               ? "rotate-180 text-navy-950"
                               : "rotate-180 text-white"
                             : isLightNav
-                              ? "text-navy-900/65"
+                              ? "text-navy-900/60"
                               : "text-slate-400"
                         }`}
                       />
                     )}
                   </Link>
 
-                  {/* Active Indicator Underline */}
-                  {active && (
-                    <span
-                      className={`absolute bottom-0 left-2.5 right-2.5 xl:left-3 xl:right-3 h-0.5 rounded-full ${
-                        isLightNav
-                          ? "bg-gradient-to-r from-navy-950 via-navy-800 to-gold-500"
-                          : "bg-gradient-to-r from-gold-500 via-gold-200 to-gold-400"
-                      }`}
-                    />
-                  )}
-
                   {/* Dropdown Menu */}
                   {link.hasDropdown && (
                     <div
-                      className={`absolute top-full left-0 pt-2 w-56 transition-all duration-200 ${
+                      className={`absolute top-full left-0 pt-3 w-60 transition-all duration-300 ease-out ${
                         activeDropdown === link.id
                           ? "opacity-100 visible translate-y-0"
                           : "opacity-0 invisible -translate-y-2 pointer-events-none"
                       }`}
                     >
-                      <div className="bg-navy-900/95 backdrop-blur-xl border border-navy-700/80 rounded-xl shadow-2xl py-2 overflow-hidden">
+                      <div className="relative bg-navy-950/95 backdrop-blur-xl border border-gold-400/15 rounded-2xl shadow-[0_24px_60px_-20px_rgba(4,9,15,0.9)] p-2 overflow-hidden">
+                        <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/40 to-transparent" />
                         {link.dropdownItems.map((subItem) => {
                           const subActive = location.pathname === subItem.path;
                           return (
                             <Link
                               key={subItem.path}
                               to={subItem.path}
-                              className={`block px-4 py-2.5 text-sm transition-all duration-150 ${
+                              className={`nav-sublink block px-4 py-2.5 rounded-xl transition-all duration-200 ${
                                 subActive
-                                  ? "text-gold-400 bg-navy-800/80 font-medium border-l-2 border-gold-400 pl-3.5"
-                                  : "text-slate-300 hover:text-white hover:bg-navy-800/50 hover:pl-5"
+                                  ? "text-white bg-navy-850/80"
+                                  : "text-slate-300 hover:text-white hover:bg-navy-850/50 hover:translate-x-0.5"
                               }`}
                             >
                               {subItem.name}
@@ -200,9 +205,10 @@ const NavigationBar = () => {
               to="/contact"
               className={`hidden sm:inline-flex ${
                 isLightNav ? "swam-btn-dark" : "swam-btn-primary"
-              } px-5 py-2.5 text-[11px] rounded-full`}
+              } px-5 lg:px-4 xl:px-5 py-2.5 text-[11px] rounded-full`}
+              style={{ whiteSpace: "nowrap" }}
             >
-              <FiPhoneCall className="w-3.5 h-3.5 text-current" />
+              <FiPhoneCall className="w-3.5 h-3.5 text-current lg:hidden xl:block" />
               <span>Get In Touch</span>
             </Link>
 
@@ -232,20 +238,21 @@ const NavigationBar = () => {
             : "max-h-0 opacity-0 pointer-events-none invisible"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 pt-3 pb-6 space-y-1">
+        <div className="max-w-7xl mx-auto px-5 pt-4 pb-8 space-y-0">
           {navigationLinks.map((link) => {
             const active = isLinkActive(link);
             const isDropdownOpen = mobileDropdownOpen === link.id;
 
             return (
-              <div key={link.id} className="border-b border-navy-850/60 last:border-none">
+              <div key={link.id} className="border-b border-white/[0.07] last:border-none">
                 <div className="flex items-center justify-between">
                   <Link
                     to={link.path}
                     onClick={() => !link.hasDropdown && setMobileMenuOpen(false)}
-                    className={`block py-3 text-base font-medium tracking-wide transition-colors ${
-                      active ? "text-gold-400 font-semibold" : "text-slate-200 hover:text-gold-300"
+                    className={`block py-3.5 text-[1.6rem] leading-tight transition-colors ${
+                      active ? "text-white italic" : "text-slate-200 hover:text-gold-200"
                     }`}
+                    style={{ fontFamily: "var(--swam-serif)" }}
                   >
                     {link.name}
                   </Link>
@@ -268,16 +275,16 @@ const NavigationBar = () => {
 
                 {/* Mobile Submenu Accordion */}
                 {link.hasDropdown && isDropdownOpen && (
-                  <div className="pb-3 pl-4 space-y-1 bg-navy-900/60 rounded-lg my-1 py-2">
+                  <div className="pl-1 pb-4 space-y-0.5">
                     {link.dropdownItems.map((subItem) => (
                       <Link
                         key={subItem.path}
                         to={subItem.path}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`block py-2 px-3 text-sm rounded-md transition-colors ${
+                        className={`flex items-center gap-3 py-2 text-[11.5px] uppercase tracking-[0.24em] transition-colors ${
                           location.pathname === subItem.path
-                            ? "text-gold-400 bg-navy-800/90 font-medium"
-                            : "text-slate-300 hover:text-white hover:bg-navy-800/40"
+                            ? "text-gold-300"
+                            : "text-slate-400 hover:text-white"
                         }`}
                       >
                         {subItem.name}

@@ -28,11 +28,11 @@ const ContactCommon = () => {
 
           <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-                <span className="w-6 h-[2px] bg-gold-400" />
+              <div className="swam-eyebrow mb-5">
+                <span className="swam-eyebrow-rule" />
                 Private Consultation
               </div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-light text-white leading-tight">
+              <h2 className="swam-display text-white">
                 Schedule A Private <br />
                 <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
                   Site Visit &amp; Floor Plan Tour

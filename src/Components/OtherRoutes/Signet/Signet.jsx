@@ -39,11 +39,11 @@ const Signet = () => {
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div data-aos="fade-up">
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-[0.25em] uppercase text-gold-400 mb-3">
-              <span className="w-6 h-[2px] bg-gold-400" />
+            <div className="swam-eyebrow mb-5">
+              <span className="swam-eyebrow-rule" />
               SIGNATURE RESIDENCE
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light text-white leading-tight">
+            <h1 className="swam-display swam-display-xl text-white">
               Signet <br />
               <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
                 New Ranip, Ahmedabad
@@ -57,7 +57,7 @@ const Signet = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 sm:mb-16">
           <div className="lg:col-span-8">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-light text-white mb-4">
+            <h2 className="swam-display-sm text-white mb-4">
               Innovatively Designed Residences with Expansive Balconies
             </h2>
             <p className="text-slate-300 font-light text-base sm:text-lg leading-relaxed max-w-3xl">
@@ -68,7 +68,7 @@ const Signet = () => {
 
           <div className="lg:col-span-4 flex justify-start lg:justify-end">
             <div className="p-5 sm:p-6 rounded-2xl bg-navy-900/90 border border-gold-500/30 flex items-center gap-4 shadow-xl w-full sm:w-auto">
-              <span className="text-4xl sm:text-5xl font-mono font-bold text-gold-400">
+              <span className="swam-numeral text-5xl sm:text-6xl text-gold-400">
                 <AnimatedCounter target="20" />
               </span>
               <span className="text-xs uppercase tracking-widest text-slate-300 font-semibold leading-snug">

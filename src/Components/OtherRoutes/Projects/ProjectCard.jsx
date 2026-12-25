@@ -23,7 +23,7 @@ export default function ProjectCard({ project, index = 0 }) {
 
       <div>
         {/* Image Wrap */}
-        <div className="relative h-64 sm:h-72 overflow-hidden bg-navy-950">
+        <div className="swam-zoom-in relative h-64 sm:h-72 overflow-hidden bg-navy-950">
           <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
             <ProjectStatusBadge status={project.status} />
 

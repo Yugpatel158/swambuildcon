@@ -18,10 +18,10 @@ const OnlyText = () => {
       />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10" data-aos="fade-up">
-        <div className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.28em] uppercase text-gold-300 mb-5">
-          <span className="w-6 h-px bg-gold-400/60" />
+        <div className="swam-eyebrow mb-7">
+          <span className="swam-eyebrow-rule" />
           <span>Signature Development · Signet</span>
-          <span className="w-6 h-px bg-gold-400/60" />
+          <span className="swam-eyebrow-rule" />
         </div>
 
         <p className="text-xl sm:text-2xl md:text-3xl font-light text-slate-200 leading-relaxed mb-8 max-w-3xl mx-auto">

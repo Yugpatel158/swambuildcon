@@ -18,7 +18,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 sm:pt-14 sm:pb-9 lg:pt-16 lg:pb-10 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 pb-10 sm:pb-12 border-b border-navy-850">
           {/* Brand Column */}
-          <div className="md:col-span-2 lg:col-span-5">
+          <div className="md:col-span-2 lg:col-span-5" data-aos="fade-up">
             <Link
               to="/"
               className="inline-flex items-center mb-5 focus:outline-none"
@@ -29,9 +29,12 @@ const Footer = () => {
                 className="h-12 w-auto object-contain object-left"
               />
             </Link>
-            <p className="text-slate-300 font-light text-sm leading-relaxed mb-5 max-w-sm">
-              Creating iconic living spaces and landmarks that blend architectural elegance,
-              structural integrity, and modern luxury for generations to come.
+            <p
+              className="text-slate-200 text-2xl sm:text-[1.7rem] leading-snug mb-7 max-w-md"
+              style={{ fontFamily: "var(--swam-serif)", textWrap: "balance" }}
+            >
+              Creating iconic living spaces that blend architectural elegance,
+              structural integrity and <em className="text-gold-300">modern luxury</em> for generations to come.
             </p>
             {/* Social Icons */}
             <div className="flex items-center gap-3.5">
@@ -57,11 +60,11 @@ const Footer = () => {
           </div>
 
           {/* Quick Links Column */}
-          <div className="lg:col-span-3">
-            <h4 className="text-xs uppercase tracking-[0.22em] font-semibold text-gold-400 mb-4">
+          <div className="lg:col-span-3" data-aos="fade-up" data-aos-delay="120">
+            <h4 className="swam-label mb-6">
               Quick Navigation
             </h4>
-            <ul className="flex flex-col gap-2 text-sm">
+            <ul className="flex flex-col gap-2.5 text-[14.5px] tracking-[0.02em]">
               {navigationLinks.map((link) => (
                 <li key={link.id}>
                   <Link
@@ -76,8 +79,8 @@ const Footer = () => {
           </div>
 
           {/* Office Contact Info Column */}
-          <div className="lg:col-span-4">
-            <h4 className="text-xs uppercase tracking-[0.22em] font-semibold text-gold-400 mb-4">
+          <div className="lg:col-span-4" data-aos="fade-up" data-aos-delay="240">
+            <h4 className="swam-label mb-6">
               Corporate Office
             </h4>
             <p className="text-slate-300 font-light text-sm leading-relaxed mb-3.5 max-w-sm">
@@ -96,13 +99,13 @@ const Footer = () => {
         </div>
 
         {/* Bottom Section: Copyright & Developer Credit */}
-        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400 text-center sm:text-left">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] tracking-[0.02em] text-slate-400 text-center sm:text-left">
           <div>
             © {currentYear} <span className="text-slate-200 font-medium">SWAM Buildcon</span>. All rights reserved.
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="uppercase tracking-wider">Designed & developed by</span>
+            <span className="uppercase tracking-[0.22em] text-[10.5px]">Designed &amp; developed by</span>
             <a
               href="https://www.blisssolution.in/"
               target="_blank"

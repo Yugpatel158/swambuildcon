@@ -19,10 +19,12 @@ export default function FeaturedProjects() {
         </Link>
       </div>
       <div className="featured-grid">
-        {projects.map((project, i) => <Motion.article key={project.slug} initial={reduced ? false : { opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .65, delay: reduced ? 0 : i * .12 }}>
+        {projects.map((project, i) => <Motion.article key={project.slug} initial={reduced ? false : { opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * .12 }}>
           <Link className="featured-card" to={project.slug === "signet" ? "/signet" : `/projects/${project.slug}`}>
             <div className="featured-image">
-              <img src={project.image} alt={project.title} loading="lazy" decoding="async"/>
+              <Motion.div className="featured-zoom" initial={reduced ? false : { scale: 1.14 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * .12 }}>
+                <img src={project.image} alt={project.title} loading="lazy" decoding="async"/>
+              </Motion.div>
               <div className="featured-image-scrim" aria-hidden="true" />
               <span className="featured-status"><span className="featured-status-dot" aria-hidden="true" />Ongoing</span>
             </div>
