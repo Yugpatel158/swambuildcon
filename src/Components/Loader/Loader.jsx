@@ -7,7 +7,8 @@ const silkEase = [0.22, 1, 0.36, 1];
 /**
  * Frontispiece splash — the logo
  * resolves from a soft blur with a metallic glint, ruled ornaments open and the
- * page name rises in italic serif. Exits as a layered two-panel curtain.
+ * page name rises in italic serif. Exits as a single curtain lifting away (one panel,
+ * nothing behind it).
  */
 export default function Loader({ duration = 1500, pageName = "Home" }) {
   const durationSec = Math.max(0.65, duration / 1000);
@@ -21,9 +22,9 @@ export default function Loader({ duration = 1500, pageName = "Home" }) {
       role="status"
       aria-label={`Opening ${pageName}`}
       initial={{ y: 0 }}
-      exit={{ y: "-100%", transition: { duration: 0.95, ease: curtainEase, delay: 0.1 } }}
+      exit={{ y: "-100%", transition: { duration: 0.9, ease: curtainEase, delay: 0.1 } }}
     >
-      <Motion.div className="splash-front" exit={{ y: "-100%", transition: { duration: 0.85, ease: curtainEase } }}>
+      <div className="splash-front">
         {/* Atmosphere: slow cinematic settle */}
         <Motion.div
           className="splash-atmosphere"
@@ -87,16 +88,7 @@ export default function Loader({ duration = 1500, pageName = "Home" }) {
         >
           Design <span>·</span> Craft <span>·</span> Living
         </Motion.p>
-
-        {/* Edge progress hairline */}
-        <Motion.span
-          className="splash-progress"
-          aria-hidden="true"
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: 1 }}
-          transition={{ duration: durationSec * 0.92, ease: [0.45, 0, 0.15, 1] }}
-        />
-      </Motion.div>
+      </div>
     </Motion.div>
   );
 }

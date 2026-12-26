@@ -90,7 +90,7 @@ const OurHistory = () => {
                 className="swam-display swam-display-sm text-white leading-tight mb-6"
               >
                 Over Two Decades Of <br />
-                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
+                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
                   Landmark Developments
                 </span>
               </h2>

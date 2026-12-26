@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-const LIGHT_SURFACE_SELECTOR =
-  ".editorial-light, .featured-luxury, [data-surface='light']";
+// Former light sections are now blue (dark) surfaces, so only an explicit opt-in counts as light.
+const LIGHT_SURFACE_SELECTOR = "[data-surface='light']";
 
 /**
  * Returns true while any light-themed section covers the viewport y coordinate.

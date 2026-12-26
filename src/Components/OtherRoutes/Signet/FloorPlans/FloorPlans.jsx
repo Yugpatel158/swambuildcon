@@ -77,7 +77,7 @@ const FloorPlans = () => {
                 data-aos-delay={(index % 4) * 100}
                 className="group rounded-2xl bg-navy-900/80 border border-navy-800 hover:border-gold-500/40 p-4 shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
-                <div className="relative rounded-xl overflow-hidden bg-white/95 p-3 flex items-center justify-center min-h-[190px] sm:min-h-[220px]">
+                <div className="relative rounded-xl overflow-hidden bg-[#d3dfeb] p-3 flex items-center justify-center min-h-[190px] sm:min-h-[220px]">
                   <Image
                     src={plan.img}
                     alt={plan.title}

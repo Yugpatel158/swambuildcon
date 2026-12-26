@@ -154,21 +154,21 @@
 
   /* Primary: Sculpted Satin-Platinum Plaque */
   .swam-site .swam-btn-primary {
-    background:linear-gradient(145deg,#ffffff 0%,#e7eff8 48%,#c5d5e7 100%);
+    background:linear-gradient(145deg,#d3dfeb 0%,#b3c5d8 50%,#8fa7c0 100%);
     color:#0d1824;
-    border:1px solid rgba(255,255,255,.92);
-    box-shadow:inset 0 1px 0 #ffffff, 0 14px 32px -10px rgba(4,9,15,.65), 0 6px 18px -6px rgba(168,191,214,.42);
+    border:1px solid rgba(211,223,235,.85);
+    box-shadow:inset 0 1px 0 rgba(227,235,244,.9), 0 14px 32px -10px rgba(4,9,15,.65), 0 6px 18px -6px rgba(143,167,192,.45);
   }
   .swam-site .swam-btn-primary::before {
     border:1px solid rgba(13,24,36,.12);
   }
   .swam-site .swam-btn-primary::after {
-    background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.72) 50%,transparent 100%);
+    background:linear-gradient(90deg,transparent 0%,rgba(227,235,244,.7) 50%,transparent 100%);
   }
   .swam-site .swam-btn-primary:hover:not(:disabled) {
-    background:linear-gradient(145deg,#ffffff 0%,#f2f6fb 48%,#d5e2f0 100%);
-    border-color:#ffffff;
-    box-shadow:inset 0 1px 0 #ffffff, 0 18px 36px -10px rgba(4,9,15,.72), 0 8px 24px -4px rgba(207,220,235,.55);
+    background:linear-gradient(145deg,#dde7f1 0%,#bfcfe0 50%,#9fb5cc 100%);
+    border-color:#d3dfeb;
+    box-shadow:inset 0 1px 0 rgba(227,235,244,.95), 0 18px 36px -10px rgba(4,9,15,.72), 0 8px 24px -4px rgba(143,167,192,.55);
     transform:translateY(-2px);
   }
   .swam-site .swam-btn-primary:hover:not(:disabled)::before {
@@ -250,9 +250,9 @@
     background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.22) 50%,transparent 100%);
   }
   .swam-site .swam-btn-outline:hover:not(:disabled) {
-    background:linear-gradient(145deg,#ffffff 0%,#e5edf6 60%,#cbd9e8 100%);
+    background:linear-gradient(145deg,#d3dfeb 0%,#b3c5d8 60%,#93abc4 100%);
     color:#0d1824;
-    border-color:#ffffff;
+    border-color:#d3dfeb;
     box-shadow:0 14px 28px -8px rgba(168,191,214,.46);
     transform:translateY(-2px);
   }
@@ -276,9 +276,9 @@
     transition:transform .25s cubic-bezier(.22,1,.36,1), background .25s ease, border-color .25s ease, color .25s ease, box-shadow .25s ease;
   }
   .swam-site .swam-icon-btn:hover {
-    background:linear-gradient(145deg,#ffffff 0%,#e2ebf5 100%);
+    background:linear-gradient(145deg,#d3dfeb 0%,#a9bdd2 100%);
     color:#0d1824;
-    border-color:#ffffff;
+    border-color:#d3dfeb;
     box-shadow:0 10px 24px -6px rgba(168,191,214,.5);
     transform:translateY(-2px);
   }
@@ -300,9 +300,9 @@
   }
   .swam-site .swam-pill-active {
     border-radius:9999px;
-    background:linear-gradient(145deg,#ffffff 0%,#e5edf6 55%,#c4d4e6 100%);
+    background:linear-gradient(145deg,#d3dfeb 0%,#b3c5d8 55%,#8fa7c0 100%);
     color:#0d1824;
-    border:1px solid rgba(255,255,255,.9);
-    box-shadow:inset 0 1px 0 #ffffff, 0 10px 24px -6px rgba(168,191,214,.42);
+    border:1px solid rgba(211,223,235,.85);
+    box-shadow:inset 0 1px 0 rgba(227,235,244,.9), 0 10px 24px -6px rgba(143,167,192,.45);
   }
 }

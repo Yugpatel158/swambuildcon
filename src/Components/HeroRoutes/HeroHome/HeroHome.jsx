@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
   motion as Motion,
@@ -13,58 +13,164 @@ import { Link } from "react-router-dom";
 import { FiArrowRight, FiPlay, FiX } from "react-icons/fi";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { useRouteReady } from "../../../hooks/routeReady";
+import { setScrollLocked } from "../../../hooks/smoothScroll";
 import HeroStats from "./HeroStats";
+import HeroAtmosphere from "./HeroAtmosphere";
 import "./HeroHome.css";
 
-const heroSlides = [
-  { id: 0, image: "/Images/projectsImages/Image1.jpg", projectName: "Signet", path: "/signet" },
-  { id: 1, image: "/Images/swam symphony/swam-symphony-cover.jpg", projectName: "Swam Symphony", path: "/projects/swam-symphony" },
-  { id: 2, image: "/Images/swam Hights/shypram-hights-cover.jpg", projectName: "Shypram Heights", path: "/projects/shypram-hights" },
+/* One HD (1080p) drone-style flyover per project, played in order; 720p versions for phones */
+const heroClips = [
+  {
+    id: 0,
+    title: "Signet",
+    video: "/Videos/hero/signet.mp4",
+    mobile: "/Videos/hero/signet-720.mp4",
+    poster: "/Videos/hero/signet.jpg",
+    projectName: "Signet",
+    path: "/signet",
+  },
+  {
+    id: 1,
+    title: "Swam Symphony",
+    video: "/Videos/hero/symphony.mp4",
+    mobile: "/Videos/hero/symphony-720.mp4",
+    poster: "/Videos/hero/symphony.jpg",
+    projectName: "Swam Symphony",
+    path: "/projects/swam-symphony",
+  },
+  {
+    id: 2,
+    title: "Shypram Heights",
+    video: "/Videos/hero/shypram.mp4",
+    mobile: "/Videos/hero/shypram-720.mp4",
+    poster: "/Videos/hero/shypram.jpg",
+    projectName: "Shypram Heights",
+    path: "/projects/shypram-hights",
+  },
 ];
 
-const AUTOPLAY_MS = 7000;
-const SLATS = 6;
 const EASE = [0.22, 1, 0.36, 1];
 const SHUTTER_EASE = [0.76, 0, 0.24, 1];
+const DISSOLVE_EASE = [0.45, 0, 0.2, 1];
+/* Start the next clip this many seconds before the current one ends, so both are moving during the dissolve */
+const LEAD_S = 2.1;
+/* After this, the incoming clip is fully opaque and the outgoing one can rest */
+const SETTLE_MS = 2000;
 
-/**
- * New slide rises in through vertical "architectural" slats, staggered across
- * the frame (direction alternates per slide).
- */
-const SLAT_STAGGER = 0.075;
-const SLAT_ZOOM = 1.8;
-/* Last slat's delay + its zoom, so the base image swaps only once every slat is at rest */
-const SLAT_TOTAL_MS = ((SLATS - 1) * SLAT_STAGGER + SLAT_ZOOM) * 1000 + 80;
+/* Film dissolve: incoming clip fades in while racking focus and settling from a slow push-in;
+   the outgoing clip keeps playing, drifting forward and dimming beneath it. */
+const clipVariants = (soft) => ({
+  active: {
+    opacity: 1,
+    scale: 1,
+    visibility: "visible",
+    filter: "blur(0px) brightness(1)",
+    transitionEnd: { filter: "none" },
+    transition: {
+      opacity: { duration: 1.8, ease: DISSOLVE_EASE },
+      scale: { duration: 2.8, ease: EASE },
+      filter: { duration: 1.7, ease: EASE },
+    },
+  },
+  outgoing: {
+    opacity: 1,
+    scale: 1.05,
+    visibility: "visible",
+    filter: "blur(0px) brightness(0.78)",
+    transition: { duration: 2.4, ease: EASE },
+  },
+  idle: {
+    opacity: 0,
+    scale: 1.08,
+    filter: soft ? "blur(0px) brightness(1.12)" : "blur(12px) brightness(1.12)",
+    transitionEnd: { visibility: "hidden" },
+    transition: {
+      opacity: { duration: 0.6 },
+      scale: { duration: 0, delay: 0.6 },
+      filter: { duration: 0, delay: 0.6 },
+    },
+  },
+});
 
-function SlatReveal({ src, reverse }) {
-  const order = (i) => (reverse ? SLATS - 1 - i : i);
+function HeroClip({ clip, i, role, playing, preload, onVideo, variants, instant }) {
+  const ref = useRef(null);
+  const prevRole = useRef(role);
+
+  useEffect(() => {
+    onVideo(i, ref.current);
+    return () => onVideo(i, null);
+  }, [onVideo, i]);
+
+  /* Restart from the first frame each time this clip takes the stage */
+  useEffect(() => {
+    const v = ref.current;
+    const was = prevRole.current;
+    prevRole.current = role;
+    if (v && role === "active" && was === "idle") {
+      try {
+        v.currentTime = 0;
+      } catch {
+        /* not seekable yet: it starts at 0 anyway */
+      }
+    }
+  }, [role]);
+
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (role !== "idle" && playing) v.play().catch(() => {});
+    else v.pause();
+  }, [role, playing]);
+
   return (
-    <div className="absolute inset-0">
-      {Array.from({ length: SLATS }).map((_, i) => {
-        const left = (i * 100) / SLATS;
-        const right = Math.max(0, 100 - ((i + 1) * 100) / SLATS - 0.2); // tiny overlap hides seams
-        const delay = order(i) * SLAT_STAGGER;
-        return (
-          <Motion.div
-            key={i}
-            className="absolute inset-0 overflow-hidden"
-            initial={{ clipPath: `inset(100% ${right}% 0% ${left}%)` }}
-            animate={{ clipPath: `inset(0% ${right}% 0% ${left}%)` }}
-            transition={{ duration: 1.2, ease: SHUTTER_EASE, delay }}
-          >
-            <Motion.img
-              src={src}
-              alt=""
-              decoding="async"
-              className="absolute inset-0 w-full h-full object-cover"
-              initial={{ scale: 1.14, y: "4%" }}
-              animate={{ scale: 1, y: "0%" }}
-              transition={{ duration: SLAT_ZOOM, ease: EASE, delay }}
-            />
-          </Motion.div>
-        );
-      })}
-    </div>
+    <Motion.div
+      className="absolute inset-0 will-change-[opacity,transform]"
+      style={{ zIndex: role === "active" ? 2 : role === "outgoing" ? 1 : 0 }}
+      variants={variants}
+      initial={false}
+      animate={role}
+      transition={instant ? { duration: 0 } : undefined}
+    >
+      <video
+        ref={ref}
+        className="absolute inset-0 w-full h-full object-cover"
+        muted
+        playsInline
+        loop
+        preload={preload}
+        poster={clip.poster}
+        disablePictureInPicture
+        disableRemotePlayback
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <source src={clip.mobile} type="video/mp4" media="(max-width: 767px)" />
+        <source src={clip.video} type="video/mp4" />
+      </video>
+    </Motion.div>
+  );
+}
+
+/** CTA that leans toward the cursor, wrapped in a slowly orbiting platinum glint */
+function Magnetic({ children, disabled }) {
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const sx = useSpring(x, { stiffness: 170, damping: 15, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 170, damping: 15, mass: 0.4 });
+  const onMove = (e) => {
+    if (disabled || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    x.set((e.clientX - (r.left + r.width / 2)) * 0.2);
+    y.set((e.clientY - (r.top + r.height / 2)) * 0.35);
+  };
+  const reset = () => {
+    x.set(0);
+    y.set(0);
+  };
+  return (
+    <Motion.div className="hero-cta" style={{ x: sx, y: sy }} onPointerMove={onMove} onPointerLeave={reset}>
+      {children}
+    </Motion.div>
   );
 }
 
@@ -72,16 +178,24 @@ const HeroHome = () => {
   const reduced = useReducedMotion();
   const ready = useRouteReady();
   const sectionRef = useRef(null);
+  const videosRef = useRef([]);
+  const registerVideo = useCallback((i, el) => {
+    videosRef.current[i] = el;
+  }, []);
   const [index, setIndex] = useState(0);
   const [settled, setSettled] = useState(0);
   const [videoOpen, setVideoOpen] = useState(false);
-  const [frameMax] = useState(() => (typeof window !== "undefined" && window.innerWidth < 640 ? 10 : 22));
-  const slide = heroSlides[index];
-  const baseIndex = reduced ? index : settled;
-  const transitioning = !reduced && settled !== index;
+  const [isSmall] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
+  const [variants] = useState(() => clipVariants(isSmall));
+  const frameMax = isSmall ? 10 : 22;
+  const clip = heroClips[index];
+  const transitioning = settled !== index;
   const playing = ready && !reduced && !videoOpen;
+  const nextIndex = (index + 1) % heroClips.length;
 
-  /* Scroll choreography: photo sinks & scales, eases into an inset rounded frame; CTAs lift & fade */
+  const roleOf = (i) => (i === index ? "active" : transitioning && i === settled ? "outgoing" : "idle");
+
+  /* Scroll choreography: footage sinks & scales, eases into an inset rounded frame; CTAs lift & fade */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
   const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
@@ -99,6 +213,9 @@ const HeroHome = () => {
   const imgX = useTransform(sx, (v) => v * -18);
   const imgY = useTransform(sy, (v) => v * -12);
 
+  /* Progress of the clip on screen, read from the video itself */
+  const barFill = useMotionValue(reduced ? 1 : 0);
+
   const handlePointerMove = (e) => {
     if (reduced || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -114,27 +231,33 @@ const HeroHome = () => {
     py.set(0);
   };
 
-  /* Warm the cache so slat reveals never wait on the network */
-  useEffect(() => {
-    heroSlides.forEach((s) => {
-      const img = new Image();
-      img.src = s.image;
-    });
-  }, []);
-
-  /* Settle the slat reveal: swap the base image once the new slide is fully at rest */
+  /* Rest the outgoing clip once the dissolve has finished */
   useEffect(() => {
     if (!transitioning) return undefined;
-    const id = window.setTimeout(() => setSettled(index), SLAT_TOTAL_MS);
+    const id = window.setTimeout(() => setSettled(index), SETTLE_MS);
     return () => window.clearTimeout(id);
   }, [index, transitioning]);
 
-  /* Autoplay */
+  /* Advance from the footage's own clock, so a slow connection never skips a clip */
   useEffect(() => {
     if (!playing) return undefined;
-    const id = window.setTimeout(() => setIndex((i) => (i + 1) % heroSlides.length), AUTOPLAY_MS);
-    return () => window.clearTimeout(id);
-  }, [index, playing]);
+    let raf = 0;
+    let fired = false;
+    barFill.set(0);
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const v = videosRef.current[index];
+      if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
+      const progress = Math.min(1, v.currentTime / Math.max(2, v.duration - LEAD_S));
+      barFill.set(progress);
+      if (progress >= 1 && !fired) {
+        fired = true;
+        setIndex((i) => (i + 1) % heroClips.length);
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [index, playing, barFill]);
 
   /* Film modal: Escape to close + scroll lock */
   useEffect(() => {
@@ -142,9 +265,11 @@ const HeroHome = () => {
     const onKey = (e) => e.key === "Escape" && setVideoOpen(false);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    setScrollLocked(true);
     window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = prevOverflow;
+      setScrollLocked(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [videoOpen]);
@@ -180,33 +305,36 @@ const HeroHome = () => {
                 animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
                 transition={{ duration: 1.7, ease: SHUTTER_EASE, delay: 0.1 }}
               >
+                {/* Intro zoom + lens focus pull */}
                 <Motion.div
                   className="absolute inset-0"
-                  initial={reduced ? false : { scale: 1.22 }}
-                  animate={ready ? { scale: 1 } : undefined}
-                  transition={{ duration: 2.6, ease: EASE, delay: 0.1 }}
+                  initial={reduced ? false : { scale: 1.22, filter: "blur(16px) brightness(0.6)" }}
+                  animate={
+                    ready
+                      ? { scale: 1, filter: "blur(0px) brightness(1)", transitionEnd: { filter: "none" } }
+                      : undefined
+                  }
+                  transition={{
+                    scale: { duration: 2.6, ease: EASE, delay: 0.1 },
+                    filter: { duration: 2, ease: EASE, delay: 0.25 },
+                  }}
                 >
-                  {/* Slow, continuous Ken Burns across every slide */}
-                  <div className={`absolute inset-0 ${reduced ? "" : "animate-kenburns"}`}>
-                    <img
-                      key={heroSlides[baseIndex].image}
-                      src={heroSlides[baseIndex].image}
-                      alt=""
-                      fetchPriority="high"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                    {transitioning && (
-                      <SlatReveal
-                        key={index}
-                        src={slide.image}
-                        reverse={index % 2 === 1}
+                  {heroClips.map((c, i) => {
+                    const role = roleOf(i);
+                    return (
+                      <HeroClip
+                        key={c.id}
+                        clip={c}
+                        i={i}
+                        role={role}
+                        playing={playing}
+                        preload={role !== "idle" || i === nextIndex ? "auto" : "metadata"}
+                        onVideo={registerVideo}
+                        variants={variants}
+                        instant={reduced}
                       />
-                    )}
-                  </div>
-
-                  {/* Light glint sweeping the facade on each slide */}
-                  {ready && !reduced && <div key={`sweep-${index}`} className="hero-sweep" aria-hidden="true" />}
+                    );
+                  })}
                 </Motion.div>
               </Motion.div>
             </Motion.div>
@@ -218,10 +346,21 @@ const HeroHome = () => {
           <div className="hero-vignette absolute inset-0 pointer-events-none" />
           <div className="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div className="hero-grain absolute inset-0 pointer-events-none" />
+
+          {/* Ambient light motes + bokeh */}
+          {!reduced && <HeroAtmosphere active={ready && !videoOpen} />}
+
+          {/* Anamorphic lens flare, once, as the frame opens */}
+          {ready && !reduced && (
+            <div className="hero-flare" aria-hidden="true">
+              <span className="hero-flare-streak" />
+              <span className="hero-flare-core" />
+            </div>
+          )}
         </Motion.div>
 
         <div className="relative z-10 w-full">
-          {/* ── First fold (100vh): CTAs + slide progress ── */}
+          {/* ── First fold (100vh): CTAs + clip progress ── */}
           <Motion.div
             className="min-h-[100svh] w-full flex flex-col justify-end pt-28 pb-10 sm:pb-14"
             style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
@@ -232,75 +371,70 @@ const HeroHome = () => {
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={introDelay(1.2)}
             >
-              <Link
-                to={slide.path}
-                className="swam-btn-primary min-h-[56px] py-3 pl-7 pr-2 text-xs sm:text-[12.5px] rounded-full group justify-between sm:justify-center"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <Motion.span
-                    key={slide.id}
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -8 }}
-                    transition={{ duration: 0.35, ease: EASE }}
-                  >
-                    Explore {slide.projectName}
-                  </Motion.span>
-                </AnimatePresence>
-                <span className="w-10 h-10 shrink-0 rounded-full bg-navy-950 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
-                  <FiArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
+              <Magnetic disabled={reduced}>
+                <Link
+                  to={clip.path}
+                  className="swam-btn-primary flex-1 min-h-[56px] py-3 pl-7 pr-2 text-xs sm:text-[12.5px] rounded-full group justify-between sm:justify-center"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <Motion.span
+                      key={clip.projectName}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -8 }}
+                      transition={{ duration: 0.35, ease: EASE }}
+                    >
+                      Explore {clip.projectName}
+                    </Motion.span>
+                  </AnimatePresence>
+                  <span className="w-10 h-10 shrink-0 rounded-full bg-navy-950 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                    <FiArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
+              </Magnetic>
 
-              <button
-                type="button"
-                onClick={() => setVideoOpen(true)}
-                className="swam-btn-secondary min-h-[56px] py-3 pl-2 pr-7 text-xs sm:text-[12.5px] rounded-full group justify-start sm:justify-center"
-              >
-                <span className="hero-play relative w-10 h-10 shrink-0 rounded-full border border-gold-300/45 text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white group-hover:text-navy-950">
-                  <FiPlay className="w-3.5 h-3.5 ml-0.5" />
-                </span>
-                <span>Watch Drone Tour</span>
-              </button>
+              <Magnetic disabled={reduced}>
+                <button
+                  type="button"
+                  onClick={() => setVideoOpen(true)}
+                  className="swam-btn-secondary flex-1 min-h-[56px] py-3 pl-2 pr-7 text-xs sm:text-[12.5px] rounded-full group justify-start sm:justify-center"
+                >
+                  <span className="hero-play relative w-10 h-10 shrink-0 rounded-full border border-gold-300/45 text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white group-hover:text-navy-950">
+                    <FiPlay className="w-3.5 h-3.5 ml-0.5" />
+                  </span>
+                  <span>Watch Drone Tour</span>
+                </button>
+              </Magnetic>
             </Motion.div>
 
-            {/* Slide progress — hairline bars only */}
+            {/* Clip progress — hairline bars only */}
             <Motion.div
               className="mt-7 sm:mt-9 flex items-center justify-center gap-2"
               role="tablist"
-              aria-label="Choose a development"
+              aria-label="Choose a project"
               initial={reduced ? false : { opacity: 0 }}
               animate={ready ? { opacity: 1 } : undefined}
               transition={introDelay(1.5)}
             >
-              {heroSlides.map((s, i) => (
+              {heroClips.map((c, i) => (
                 <button
-                  key={s.id}
+                  key={c.id}
                   type="button"
                   role="tab"
                   aria-selected={i === index}
-                  aria-label={`Show ${s.projectName}`}
+                  aria-label={`Show ${c.title}`}
                   onClick={() => goTo(i)}
                   className="py-3 px-0.5"
                 >
                   <span className={`hero-bar ${i === index ? "is-active" : ""}`}>
-                    {i === index && (
-                      <span
-                        key={`${index}-${playing}`}
-                        className="hero-bar-fill"
-                        style={{
-                          animationDuration: `${AUTOPLAY_MS}ms`,
-                          animationPlayState: playing ? "running" : "paused",
-                        }}
-                      />
-                    )}
+                    {i === index && <Motion.span className="hero-bar-fill" style={{ scaleX: barFill }} />}
                   </span>
                 </button>
               ))}
             </Motion.div>
           </Motion.div>
 
-          {/* ── Below the fold: stats on the photography ── */}
+          {/* ── Below the fold: stats on the footage ── */}
           <div className="pb-10 sm:pb-14">
             <HeroStats />
           </div>
@@ -344,6 +478,7 @@ const HeroHome = () => {
             role="dialog"
             aria-modal="true"
             aria-label="SWAM drone film"
+            data-lenis-prevent
             onClick={() => setVideoOpen(false)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

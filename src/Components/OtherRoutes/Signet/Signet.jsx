@@ -45,7 +45,7 @@ const Signet = () => {
             </div>
             <h1 className="swam-display swam-display-xl text-white">
               Signet <br />
-              <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
+              <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
                 New Ranip, Ahmedabad
               </span>
             </h1>

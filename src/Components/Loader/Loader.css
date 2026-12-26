@@ -1,31 +1,19 @@
 /* ───────── SWAM splash · frontispiece ───────── */
 
-/* Back curtain (lifts last) */
+/* Single-panel splash: lifts away as one curtain (no second panel behind) */
 .luxury-splash {
   position: fixed;
   inset: 0;
   z-index: 9999;
   overflow: hidden;
-  background: #1c2d3a;
+  background: #0d1824;
   will-change: transform;
 }
-.luxury-splash::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(207, 220, 235, .5), transparent);
-}
-
-/* Front curtain (lifts first) */
 .splash-front {
   position: absolute;
   inset: 0;
   overflow: hidden;
   background: #0d1824;
-  will-change: transform;
 }
 .splash-atmosphere {
   position: absolute;
@@ -125,16 +113,6 @@
   color: rgba(197, 208, 220, .55);
 }
 .splash-caption span { margin: 0 .35em; color: rgba(127, 155, 184, .8); }
-
-.splash-progress {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  transform-origin: center;
-  background: linear-gradient(90deg, rgba(127, 155, 184, 0) 0%, #a8bfd6 25%, #ffffff 50%, #a8bfd6 75%, rgba(127, 155, 184, 0) 100%);
-}
 
 @media (max-width: 640px) {
   .splash-halo { width: 360px; height: 200px; margin: -115px 0 0 -180px; }

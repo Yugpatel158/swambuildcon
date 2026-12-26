@@ -34,7 +34,7 @@ const ContactCommon = () => {
               </div>
               <h2 className="swam-display text-white">
                 Schedule A Private <br />
-                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
+                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
                   Site Visit &amp; Floor Plan Tour
                 </span>
               </h2>

@@ -33,7 +33,7 @@ const ProjectsPage = () => {
             className="swam-display text-white mb-4"
           >
             Signature Residences &amp;{" "}
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-gold-200 to-gold-400">
+            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
               Landmarks
             </span>
           </h1>

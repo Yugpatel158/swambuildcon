@@ -8,6 +8,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import ContactCommon from "./Components/ContactCommon/ContactCommon";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import "lenis/dist/lenis.css";
 import Footer from "./Components/OtherRoutes/Footer/Footer";
 import ContactUs from "./Components/OtherRoutes/ContactUs/ContactUs";
 import ProjectsPage from "./Components/OtherRoutes/Projects/ProjectsPage";
@@ -22,6 +23,7 @@ import Loader from "./Components/Loader/Loader";
 import { projectsData } from "./Components/OtherRoutes/Projects/projectsData";
 import { useLightSurface } from "./hooks/useLightSurface";
 import { RouteReadyContext } from "./hooks/routeReady";
+import { scrollToTopInstant, setScrollLocked, useSmoothScroll } from "./hooks/smoothScroll";
 
 const ROUTE_PAGE_NAMES = {
   "/": "Home",
@@ -59,8 +61,13 @@ function RouteExperience({ children, pageName }) {
   const showLoader = loading && !reduced;
 
   useLayoutEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    scrollToTopInstant();
   }, []);
+  /* No scrolling underneath the splash; glide resumes as the page is revealed */
+  useEffect(() => {
+    setScrollLocked(showLoader);
+    return () => setScrollLocked(false);
+  }, [showLoader]);
   useEffect(() => {
     if (reduced) {
       hasShownInitialSplash = true;
@@ -119,7 +126,7 @@ function ScrollProgressLine() {
         className={`h-full origin-left bg-gradient-to-r transition-colors duration-200 ${
           onLightSurface
             ? "from-gold-600 via-navy-800 to-navy-950 shadow-[0_0_6px_rgba(16,28,41,0.28)]"
-            : "from-gold-500 via-gold-300 to-white shadow-[0_0_6px_rgba(207,220,235,0.45)]"
+            : "from-gold-600 via-gold-500 to-[#b4c9df] shadow-[0_0_6px_rgba(180,201,223,0.5)]"
         }`}
         style={{
           scaleX: reduced ? scrollYProgress : scaleX,
@@ -131,6 +138,8 @@ function ScrollProgressLine() {
 }
 
 function App() {
+  useSmoothScroll();
+
   useEffect(() => {
     AOS.init({
       duration: 1000,
