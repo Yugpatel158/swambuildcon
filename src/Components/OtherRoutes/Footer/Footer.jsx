@@ -29,12 +29,11 @@ const Footer = () => {
                 className="h-12 w-auto object-contain object-left"
               />
             </Link>
-            <p
-              className="text-slate-200 text-2xl sm:text-[1.7rem] leading-snug mb-7 max-w-md"
-              style={{ fontFamily: "var(--swam-serif)", textWrap: "balance" }}
-            >
-              Creating iconic living spaces that blend architectural elegance,
-              structural integrity and <em className="text-gold-300">modern luxury</em> for generations to come.
+            <p className="footer-statement mb-7">
+              <span>Creating iconic living spaces</span>{" "}
+              <span>that blend architectural elegance,</span>{" "}
+              <span>structural integrity and <em>modern</em></span>{" "}
+              <span><em>luxury</em> for generations to come.</span>
             </p>
             {/* Social Icons */}
             <div className="flex items-center gap-3.5">

@@ -54,7 +54,7 @@ export default function HeroStats() {
       {stats.map((stat, i) => (
         <div
           key={stat.label}
-          className="hero-stat relative flex flex-col items-center text-center px-4 sm:px-8 py-6 sm:py-9"
+          className="hero-stat relative flex flex-col items-center text-center px-4 sm:px-8 pt-6 sm:pt-9 pb-3 sm:pb-4"
         >
           <div className="swam-numeral text-white text-[2.2rem] sm:text-5xl lg:text-[3.4rem] whitespace-nowrap">
             <CountUp value={stat.value} decimals={stat.decimals} start={ready} delay={0.2 + i * 0.1} />

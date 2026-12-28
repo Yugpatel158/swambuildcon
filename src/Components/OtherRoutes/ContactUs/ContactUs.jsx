@@ -102,26 +102,17 @@ const ContactUs = () => {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-          {/* Left Column: Contact Details */}
-          <div className="lg:col-span-5 space-y-8" data-aos="fade-right">
-            <div>
-              <div className="swam-eyebrow mb-5">
-                <span className="swam-eyebrow-rule" />
-                DIRECT COMMUNICATION
-              </div>
-              <h2 className="swam-display swam-display-sm text-white mb-4">
-                Reach Out To Our Experts
-              </h2>
-              <p className="text-slate-300 font-light text-sm sm:text-base leading-relaxed">
-                Whether you're inquiring about our ongoing residential towers, commercial spaces,
-                or wish to schedule a VIP site visit, our dedicated advisors are ready to assist.
-              </p>
-            </div>
+        <div className="swam-eyebrow mb-8 sm:mb-10" data-aos="fade-up">
+          <span className="swam-eyebrow-rule" />
+          DIRECT COMMUNICATION
+        </div>
 
-            <div className="space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left Column: Contact Details */}
+          <div className="lg:col-span-5" data-aos="fade-right">
+            <div className="h-full flex flex-col gap-5">
               {/* Address */}
-              <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-navy-900/80 border border-navy-800">
+              <div className="lg:flex-1 flex items-center gap-3.5 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-navy-900/80 border border-navy-800">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
                   <FaMapMarkerAlt className="w-5 h-5" />
                 </div>
@@ -134,7 +125,7 @@ const ContactUs = () => {
               </div>
 
               {/* Phone */}
-              <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-navy-900/80 border border-navy-800">
+              <div className="lg:flex-1 flex items-center gap-3.5 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-navy-900/80 border border-navy-800">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
                   <FaPhoneAlt className="w-4 h-4" />
                 </div>
@@ -152,7 +143,7 @@ const ContactUs = () => {
               </div>
 
               {/* Email */}
-              <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-navy-900/80 border border-navy-800">
+              <div className="lg:flex-1 flex items-center gap-3.5 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-navy-900/80 border border-navy-800">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
                   <FaEnvelope className="w-4 h-4" />
                 </div>
@@ -170,7 +161,7 @@ const ContactUs = () => {
               </div>
 
               {/* Working Hours */}
-              <div className="flex items-start gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-navy-900/80 border border-navy-800">
+              <div className="lg:flex-1 flex items-center gap-3.5 sm:gap-5 p-4 sm:p-6 rounded-2xl bg-navy-900/80 border border-navy-800">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 text-gold-400 flex items-center justify-center shrink-0">
                   <FaClock className="w-4 h-4" />
                 </div>
@@ -187,7 +178,7 @@ const ContactUs = () => {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7" data-aos="fade-left">
-            <div className="p-5 sm:p-8 lg:p-12 rounded-3xl bg-navy-900/90 border border-gold-500/30 shadow-2xl relative">
+            <div className="h-full p-5 sm:p-8 lg:p-12 rounded-3xl bg-navy-900/90 border border-gold-500/30 shadow-2xl relative">
               <div className="mb-8">
                 <span className="text-xs uppercase tracking-widest font-semibold text-gold-400 block mb-2">
                   ONLINE ENQUIRY

@@ -21,22 +21,22 @@ export default function FeaturedProjects() {
       <div className="featured-grid">
         {projects.map((project, i) => <Motion.article key={project.slug} initial={reduced ? false : { opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .15 }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * .12 }}>
           <Link className="featured-card" to={project.slug === "signet" ? "/signet" : `/projects/${project.slug}`}>
-            <div className="featured-image">
-              <Motion.div className="featured-zoom" initial={reduced ? false : { scale: 1.14 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * .12 }}>
+            <div className="featured-media">
+              <Motion.div className="featured-zoom" initial={reduced ? false : { scale: 1.1 }} whileInView={{ scale: 1 }} viewport={{ once: true, amount: .2 }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: reduced ? 0 : i * .12 }}>
                 <img src={project.image} alt={project.title} loading="lazy" decoding="async"/>
               </Motion.div>
-              <div className="featured-image-scrim" aria-hidden="true" />
-              <span className="featured-status"><span className="featured-status-dot" aria-hidden="true" />Ongoing</span>
             </div>
-            <div className="featured-info">
-              <div className="featured-category">
-                <span className="featured-category-line" aria-hidden="true" />
-                <p className="featured-eyebrow">{project.category}</p>
-              </div>
+            <div className="featured-shade" aria-hidden="true" />
+            <div className="featured-top">
+              <span className="featured-status"><span className="featured-status-dot" aria-hidden="true" />Ongoing</span>
+              <span className="featured-index" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            </div>
+            <div className="featured-body">
+              <p className="featured-kicker">{project.category}</p>
               <h3>{project.title}</h3>
-              {project.description && <p className="featured-desc">{project.description}</p>}
+              {project.description && <div className="featured-reveal"><div><p className="featured-desc">{project.description}</p></div></div>}
               <div className="featured-footer">
-                <span className="featured-location"><FiMapPin aria-hidden="true" /> {project.location}</span>
+                <span className="featured-location"><FiMapPin aria-hidden="true" /><span>{project.location}</span></span>
                 <span className="featured-cta">
                   <span>Explore</span>
                   <span className="featured-arrow" aria-hidden="true"><FiArrowUpRight /></span>

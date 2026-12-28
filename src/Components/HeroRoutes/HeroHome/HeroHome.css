@@ -17,43 +17,6 @@
 }
 .luxury-hero:hover .hero-spotlight { opacity: 1; }
 
-/* Anamorphic lens flare — crosses the frame once as it opens */
-.hero-flare {
-  position: absolute;
-  top: 38%;
-  left: 0;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  animation: heroFlare 3.2s cubic-bezier(.45, 0, .2, 1) .7s both;
-}
-.hero-flare-streak {
-  position: absolute;
-  left: -38vw;
-  top: -14px;
-  width: 76vw;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(50% 50% at 50% 50%, rgba(226, 236, 248, .5) 0%, rgba(190, 210, 235, .16) 38%, transparent 72%);
-  filter: blur(3px);
-}
-.hero-flare-core {
-  position: absolute;
-  left: -200px;
-  top: -90px;
-  width: 400px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(244, 248, 253, .45), rgba(196, 214, 236, .14) 45%, transparent 100%);
-}
-@keyframes heroFlare {
-  0% { transform: translateX(-25vw); opacity: 0; }
-  20% { opacity: 1; }
-  75% { opacity: .85; }
-  100% { transform: translateX(125vw); opacity: 0; }
-}
-
 /* CTAs: magnetic wrapper carrying a slowly orbiting platinum glint on the rim */
 @property --hero-orbit { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .hero-cta { position: relative; display: flex; border-radius: 9999px; }
@@ -107,8 +70,7 @@ button:hover > .hero-bar { background: rgba(255, 255, 255, .5); }
 @keyframes heroPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.65); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-cta::before, .hero-flare { animation: none; }
-  .hero-flare { display: none; }
+  .hero-cta::before { animation: none; }
 }
 
 /* Right rail */

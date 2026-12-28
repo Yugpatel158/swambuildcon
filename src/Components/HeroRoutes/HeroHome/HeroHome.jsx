@@ -15,7 +15,6 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { useRouteReady } from "../../../hooks/routeReady";
 import { setScrollLocked } from "../../../hooks/smoothScroll";
 import HeroStats from "./HeroStats";
-import HeroAtmosphere from "./HeroAtmosphere";
 import "./HeroHome.css";
 
 /* One HD (1080p) drone-style flyover per project, played in order; 720p versions for phones */
@@ -57,40 +56,28 @@ const LEAD_S = 2.1;
 /* After this, the incoming clip is fully opaque and the outgoing one can rest */
 const SETTLE_MS = 2000;
 
-/* Film dissolve: incoming clip fades in while racking focus and settling from a slow push-in;
-   the outgoing clip keeps playing, drifting forward and dimming beneath it. */
-const clipVariants = (soft) => ({
+/* Still crossfade: the incoming clip fades in over the outgoing one, which dims slightly beneath it.
+   No zoom, blur or drift on the footage. */
+const clipVariants = {
   active: {
     opacity: 1,
-    scale: 1,
     visibility: "visible",
-    filter: "blur(0px) brightness(1)",
+    filter: "brightness(1)",
     transitionEnd: { filter: "none" },
-    transition: {
-      opacity: { duration: 1.8, ease: DISSOLVE_EASE },
-      scale: { duration: 2.8, ease: EASE },
-      filter: { duration: 1.7, ease: EASE },
-    },
+    transition: { duration: 1.8, ease: DISSOLVE_EASE },
   },
   outgoing: {
     opacity: 1,
-    scale: 1.05,
     visibility: "visible",
-    filter: "blur(0px) brightness(0.78)",
-    transition: { duration: 2.4, ease: EASE },
+    filter: "brightness(0.78)",
+    transition: { duration: 1.8, ease: DISSOLVE_EASE },
   },
   idle: {
     opacity: 0,
-    scale: 1.08,
-    filter: soft ? "blur(0px) brightness(1.12)" : "blur(12px) brightness(1.12)",
     transitionEnd: { visibility: "hidden" },
-    transition: {
-      opacity: { duration: 0.6 },
-      scale: { duration: 0, delay: 0.6 },
-      filter: { duration: 0, delay: 0.6 },
-    },
+    transition: { duration: 0.6 },
   },
-});
+};
 
 function HeroClip({ clip, i, role, playing, preload, onVideo, variants, instant }) {
   const ref = useRef(null);
@@ -124,7 +111,7 @@ function HeroClip({ clip, i, role, playing, preload, onVideo, variants, instant 
 
   return (
     <Motion.div
-      className="absolute inset-0 will-change-[opacity,transform]"
+      className="absolute inset-0 will-change-[opacity]"
       style={{ zIndex: role === "active" ? 2 : role === "outgoing" ? 1 : 0 }}
       variants={variants}
       initial={false}
@@ -186,7 +173,6 @@ const HeroHome = () => {
   const [settled, setSettled] = useState(0);
   const [videoOpen, setVideoOpen] = useState(false);
   const [isSmall] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
-  const [variants] = useState(() => clipVariants(isSmall));
   const frameMax = isSmall ? 10 : 22;
   const clip = heroClips[index];
   const transitioning = settled !== index;
@@ -195,40 +181,23 @@ const HeroHome = () => {
 
   const roleOf = (i) => (i === index ? "active" : transitioning && i === settled ? "outgoing" : "idle");
 
-  /* Scroll choreography: footage sinks & scales, eases into an inset rounded frame; CTAs lift & fade */
+  /* Scroll: footage eases into an inset rounded frame; CTAs lift & fade */
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
   const contentY = useTransform(scrollYProgress, [0, 1], [0, -140]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const frameInset = useTransform(scrollYProgress, [0.04, 0.42], [0, frameMax]);
   const frameRadius = useTransform(scrollYProgress, [0.04, 0.42], [0, 28]);
   const frameClip = useMotionTemplate`inset(${frameInset}px round ${frameRadius}px)`;
 
-  /* Pointer parallax + cursor spotlight (desktop mouse only) */
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const sx = useSpring(px, { stiffness: 50, damping: 18, mass: 0.7 });
-  const sy = useSpring(py, { stiffness: 50, damping: 18, mass: 0.7 });
-  const imgX = useTransform(sx, (v) => v * -18);
-  const imgY = useTransform(sy, (v) => v * -12);
-
   /* Progress of the clip on screen, read from the video itself */
   const barFill = useMotionValue(reduced ? 1 : 0);
 
+  /* Cursor spotlight (desktop mouse only); the footage itself stays still */
   const handlePointerMove = (e) => {
     if (reduced || e.pointerType !== "mouse") return;
     const r = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - r.left;
-    const y = e.clientY - r.top;
-    px.set((x / r.width - 0.5) * 2);
-    py.set((y / r.height - 0.5) * 2);
-    e.currentTarget.style.setProperty("--mx", `${x}px`);
-    e.currentTarget.style.setProperty("--my", `${y}px`);
-  };
-  const resetPointer = () => {
-    px.set(0);
-    py.set(0);
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
 
   /* Rest the outgoing clip once the dissolve has finished */
@@ -287,57 +256,35 @@ const HeroHome = () => {
       <section
         ref={sectionRef}
         onPointerMove={handlePointerMove}
-        onPointerLeave={resetPointer}
         className="luxury-hero relative w-full min-h-[100svh] overflow-hidden bg-navy-950"
         aria-roledescription="carousel"
         aria-label="Featured SWAM developments"
       >
         {/* ── Frame: full-bleed, easing into an inset rounded frame on scroll ── */}
         <Motion.div className="absolute inset-0 z-0 overflow-hidden" style={reduced ? undefined : { clipPath: frameClip }}>
-          {/* Scroll depth */}
-          <Motion.div className="absolute inset-0 will-change-transform" style={reduced ? undefined : { y: bgY, scale: bgScale }}>
-            {/* Pointer parallax */}
-            <Motion.div className="absolute -inset-8" style={reduced ? undefined : { x: imgX, y: imgY }}>
-              {/* Opening aperture */}
-              <Motion.div
-                className="absolute inset-0"
-                initial={reduced ? false : { clipPath: "inset(0% 50% 0% 50%)" }}
-                animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
-                transition={{ duration: 1.7, ease: SHUTTER_EASE, delay: 0.1 }}
-              >
-                {/* Intro zoom + lens focus pull */}
-                <Motion.div
-                  className="absolute inset-0"
-                  initial={reduced ? false : { scale: 1.22, filter: "blur(16px) brightness(0.6)" }}
-                  animate={
-                    ready
-                      ? { scale: 1, filter: "blur(0px) brightness(1)", transitionEnd: { filter: "none" } }
-                      : undefined
-                  }
-                  transition={{
-                    scale: { duration: 2.6, ease: EASE, delay: 0.1 },
-                    filter: { duration: 2, ease: EASE, delay: 0.25 },
-                  }}
-                >
-                  {heroClips.map((c, i) => {
-                    const role = roleOf(i);
-                    return (
-                      <HeroClip
-                        key={c.id}
-                        clip={c}
-                        i={i}
-                        role={role}
-                        playing={playing}
-                        preload={role !== "idle" || i === nextIndex ? "auto" : "metadata"}
-                        onVideo={registerVideo}
-                        variants={variants}
-                        instant={reduced}
-                      />
-                    );
-                  })}
-                </Motion.div>
-              </Motion.div>
-            </Motion.div>
+          {/* Opening aperture */}
+          <Motion.div
+            className="absolute inset-0"
+            initial={reduced ? false : { clipPath: "inset(0% 50% 0% 50%)" }}
+            animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
+            transition={{ duration: 1.7, ease: SHUTTER_EASE, delay: 0.1 }}
+          >
+            {heroClips.map((c, i) => {
+              const role = roleOf(i);
+              return (
+                <HeroClip
+                  key={c.id}
+                  clip={c}
+                  i={i}
+                  role={role}
+                  playing={playing}
+                  preload={role !== "idle" || i === nextIndex ? "auto" : "metadata"}
+                  onVideo={registerVideo}
+                  variants={clipVariants}
+                  instant={reduced}
+                />
+              );
+            })}
           </Motion.div>
 
           {/* ── Cinematic grading ── */}
@@ -347,16 +294,6 @@ const HeroHome = () => {
           <div className="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
           <div className="hero-grain absolute inset-0 pointer-events-none" />
 
-          {/* Ambient light motes + bokeh */}
-          {!reduced && <HeroAtmosphere active={ready && !videoOpen} />}
-
-          {/* Anamorphic lens flare, once, as the frame opens */}
-          {ready && !reduced && (
-            <div className="hero-flare" aria-hidden="true">
-              <span className="hero-flare-streak" />
-              <span className="hero-flare-core" />
-            </div>
-          )}
         </Motion.div>
 
         <div className="relative z-10 w-full">
@@ -435,7 +372,7 @@ const HeroHome = () => {
           </Motion.div>
 
           {/* ── Below the fold: stats on the footage ── */}
-          <div className="pb-10 sm:pb-14">
+          <div className="pb-5 sm:pb-7">
             <HeroStats />
           </div>
         </div>
