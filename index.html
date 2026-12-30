@@ -9,6 +9,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SWAM Buildcon | Luxury Real Estate &amp; Architecture</title>
     <meta name="description" content="SWAM Buildcon - Creating spaces that tell your style. Premier luxury residences and commercial developments in Ahmedabad." />
+    <script>
+      /* Every load and refresh starts at the top of the page, never at the browser's remembered position */
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      window.addEventListener("beforeunload", function () { window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); });
+    </script>
   </head>
   <body class="bg-navy-950 text-white selection:bg-amber-400 selection:text-navy-950">
     <div id="root"></div>

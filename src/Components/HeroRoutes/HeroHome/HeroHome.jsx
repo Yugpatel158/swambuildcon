@@ -255,9 +255,9 @@ const HeroHome = () => {
       >
         {/* ── Frame: full-bleed, easing into an inset rounded frame on scroll ── */}
         <Motion.div className="absolute inset-0 z-0 overflow-hidden" style={reduced ? undefined : { clipPath: frameClip }}>
-          {/* Opening aperture */}
+          {/* Opening aperture (isolated, so the clips' own z-order never rises above the grading) */}
           <Motion.div
-            className="absolute inset-0"
+            className="absolute inset-0 isolate"
             initial={reduced || withPrologue ? false : { clipPath: "inset(0% 50% 0% 50%)" }}
             animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
             transition={{ duration: 1.7, ease: SHUTTER_EASE, delay: 0.1 }}
@@ -287,7 +287,7 @@ const HeroHome = () => {
             animate={{ opacity: revealed ? 1 : 0 }}
             transition={{ duration: 1.4, ease: EASE }}
           >
-            <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-navy-950 via-navy-950/80 to-transparent" />
             <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-navy-950/75 to-transparent" />
             <div className="hero-vignette absolute inset-0" />
             <div className="hero-grain absolute inset-0" />

@@ -58,20 +58,7 @@
 .hero-vertical { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 10px; font-weight: 500; letter-spacing: .36em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(5, 10, 18, .6); }
 
 /* ───────── Hero stats ───────── */
-/* The footage behind is fixed, so the stats can land on bright facades: a soft frosted navy band keeps them legible */
-.hero-stats { isolation: isolate; }
-.hero-stats::before {
-  content: "";
-  position: absolute;
-  inset: -72px 0 -24px;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(10, 19, 29, 0) 0%, rgba(10, 19, 29, .5) 22%, rgba(10, 19, 29, .78) 42%, rgba(10, 19, 29, .8) 80%, rgba(10, 19, 29, 0) 100%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 38%, #000 80%, transparent 100%);
-}
+/* The stats sit in the hero's bottom fade to navy; a soft shadow keeps them crisp over any footage */
 .hero-stats .swam-numeral { text-shadow: 0 2px 6px rgba(5, 10, 18, .55), 0 6px 28px rgba(5, 10, 18, .6); }
 .hero-stat span { text-shadow: 0 1px 10px rgba(5, 10, 18, .85); }
 
