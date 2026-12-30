@@ -21,16 +21,7 @@ export const navigationLinks = [
     ],
   },
   { id: 4, name: "Channel Partner", path: "/partner" },
-  {
-    id: 5,
-    name: "Views & Media",
-    path: "/gallery",
-    hasDropdown: true,
-    dropdownItems: [
-      { name: "Gallery", path: "/gallery" },
-      { name: "News & Updates", path: "/news" },
-    ],
-  },
+  { id: 5, name: "Gallery", path: "/gallery" },
   { id: 6, name: "Contact Us", path: "/contact" },
 ];
 

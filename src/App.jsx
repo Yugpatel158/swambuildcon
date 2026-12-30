@@ -33,7 +33,7 @@ const ROUTE_PAGE_NAMES = {
   "/ongoing": "Ongoing Projects",
   "/completed": "Completed Projects",
   "/partner": "Channel Partner",
-  "/gallery": "Views & Media",
+  "/gallery": "Gallery",
   "/news": "News & Updates",
   "/projects": "All Projects",
   "/signet": "Signet",

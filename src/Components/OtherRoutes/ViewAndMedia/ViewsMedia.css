@@ -1,1 +1,29 @@
-/* Styles migrated to Tailwind CSS in ViewsMediaPage.jsx */
+/* ───────── Gallery: whole images in a masonry of columns ───────── */
+.gallery-masonry { --gap: clamp(14px, 1.6vw, 22px); columns: 3; column-gap: var(--gap); }
+.gallery-cell { break-inside: avoid; margin-bottom: var(--gap); }
+.gallery-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(180, 201, 223, .12);
+  background: rgba(16, 28, 41, .6);
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .85);
+  cursor: zoom-in;
+  transition: border-color .5s ease, box-shadow .6s ease;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 1.2s var(--lx-ease, cubic-bezier(.22, 1, .36, 1)), filter .6s ease;
+}
+.gallery-item:hover { border-color: rgba(211, 223, 235, .3); box-shadow: 0 30px 70px -30px rgba(0, 0, 0, .9); }
+.gallery-item:hover img { transform: scale(1.03); filter: brightness(1.06); }
+.gallery-item:focus-visible { outline: 1px solid rgba(211, 223, 235, .6); outline-offset: 3px; }
+
+@media (max-width: 1023px) { .gallery-masonry { columns: 2; } }
+@media (max-width: 599px) { .gallery-masonry { columns: 1; } }
+@media (prefers-reduced-motion: reduce) { .gallery-item img { transition: none; } .gallery-item:hover img { transform: none; } }
