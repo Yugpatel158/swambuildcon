@@ -61,7 +61,7 @@ export default function HeroStats() {
             <span className="text-gold-300 text-[0.42em] ml-1 align-top relative top-[0.28em]">{stat.suffix}</span>
           </div>
           <div className="mt-4 sm:mt-5">
-            <span className="text-[9.5px] sm:text-[10.5px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.26em] text-slate-200/85 leading-snug">
+            <span className="text-[9.5px] sm:text-[10.5px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.26em] text-[#dfe8f1] leading-snug">
               {stat.label}
             </span>
           </div>
