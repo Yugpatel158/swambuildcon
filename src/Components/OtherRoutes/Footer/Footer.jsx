@@ -29,7 +29,7 @@ const Footer = () => {
                 className="h-12 w-auto object-contain object-left"
               />
             </Link>
-            <p className="footer-statement mb-7">
+            <p className="text-md mb-7">
               <span>Creating iconic living spaces</span>{" "}
               <span>that blend architectural elegance,</span>{" "}
               <span>structural integrity and <em>modern</em></span>{" "}

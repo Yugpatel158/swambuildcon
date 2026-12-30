@@ -402,6 +402,6 @@ html.lenis { scroll-behavior: auto !important; }
 
 /* Footer statement: Cormorant Garamond, regular, with an italic accent, set in four rows */
 .footer-statement, .footer-statement * {font-family:var(--swam-serif);}
-.footer-statement {font-style:normal;font-weight:400;font-size:clamp(1.4rem,2vw,1.7rem);line-height:1.375;color:#e5ebf2;font-feature-settings:"kern" 1,"liga" 1;}
+.footer-statement {font-style:normal;font-weight:400;font-size:clamp(1.12rem,0.98rem + 0.45vw,1.32rem);line-height:1.45;letter-spacing:.005em;color:#e5ebf2;font-feature-settings:"kern" 1,"liga" 1;}
 .footer-statement > span {display:block;white-space:nowrap;}
 .footer-statement em {font-style:italic;font-weight:400;color:inherit;}
