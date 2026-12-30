@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
 import CommonHeader from "../CommonHeader/CommonHeader";
+import "./ContactUs.css";
+import { MdDirections } from "react-icons/md";
+import { FiArrowUpRight } from "react-icons/fi";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -14,6 +17,11 @@ import {
   validateContactField,
   validateContactForm,
 } from "../../../utils/formValidation";
+
+const OFFICE_ADDRESS = "Survey No. 61, Signet, Opp. Khodiyar Temple, Kaligam Road, New Ranip, Ahmedabad - 382470";
+const MAP_QUERY = encodeURIComponent("Survey No. 61, Signet, Opp. Khodiyar Temple, Kaligam Road, New Ranip, Ahmedabad, Gujarat 382470");
+const MAP_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`;
+const MAP_DIRECTIONS = `https://www.google.com/maps/dir/?api=1&destination=${MAP_QUERY}`;
 
 const INITIAL_FORM = {
   name: "",
@@ -119,7 +127,7 @@ const ContactUs = () => {
                 <div className="min-w-0">
                   <h3 className="text-base font-bold text-white mb-1">Corporate Office</h3>
                   <p className="text-slate-300 text-sm font-light leading-relaxed break-words">
-                    Survey No. 61, Signet, Opp. Khodiyar Temple, Kaligam Road, New Ranip, Ahmedabad - 382470
+                    {OFFICE_ADDRESS}
                   </p>
                 </div>
               </div>
@@ -349,6 +357,24 @@ const ContactUs = () => {
             </div>
           </div>
         </div>
+
+        {/* Corporate office on the map */}
+        <section className="contact-map" aria-label="Corporate office location" data-aos="fade-up">
+          <iframe
+            className="contact-map-frame"
+            src={MAP_EMBED}
+            title="SWAM Buildcon corporate office on Google Maps"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div className="contact-map-shade" aria-hidden="true" />
+          <a className="contact-map-link" href={MAP_DIRECTIONS} target="_blank" rel="noopener noreferrer">
+            <MdDirections className="contact-map-link-icon" aria-hidden="true" />
+            <span>Get directions</span>
+            <FiArrowUpRight className="contact-map-link-arrow" aria-hidden="true" />
+          </a>
+        </section>
       </div>
     </div>
   );

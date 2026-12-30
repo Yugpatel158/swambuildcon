@@ -396,7 +396,7 @@ select.lx-field-control:invalid { color: #61778e; }
 .chron-now { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; container-type: inline-size; }
 .chron-mask { position: relative; display: block; max-width: 100%; overflow: hidden; padding: .1em 0 .16em; }
 /* The project name leads; the year supports it */
-.chron-year { font-size: clamp(50px, 8.6vh, 92px); color: #a9bed3; margin: 0 0 clamp(2px, .8vh, 10px) -.03em; text-shadow: 0 10px 40px rgba(3, 8, 16, .5); }
+.chron-year { font-size: clamp(40px, 10.5cqi, 60px); color: #a9bed3; margin: 0 0 clamp(2px, .8vh, 10px) -.03em; text-shadow: 0 10px 40px rgba(3, 8, 16, .5); }
 .chron-title { display: inline-block; font-family: var(--swam-serif); font-weight: 400; font-size: clamp(38px, 11.8cqi, 66px); line-height: 1.04; letter-spacing: -.015em; color: #f3f7fb; white-space: nowrap; text-shadow: 0 10px 40px rgba(3, 8, 16, .5); }
 .chron-facts { margin: 0; display: flex; flex-direction: column; gap: clamp(20px, 3.4vh, 32px); }
 .chron-fact { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
