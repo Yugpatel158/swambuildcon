@@ -1,60 +1,20 @@
-import { useEffect } from "react";
-import { projectsData } from "./projectsData";
-import ProjectCard from "./ProjectCard";
+import ProjectListing from "./ProjectListing";
 
-const OngoingProjectsPage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-
-  const ongoingProjects = projectsData.filter(
-    (project) => project.status === "ongoing"
-  );
-
-  return (
-    <div className="bg-navy-950 min-h-screen pt-20 sm:pt-28 pb-16 sm:pb-24">
-      {/* Hero Header */}
-      <section className="relative py-12 sm:py-20 lg:py-24 bg-gradient-to-b from-navy-900 to-navy-950 border-b border-navy-850">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div
-            data-aos="fade-up"
-            className="swam-eyebrow mb-5"
-          >
-            <span className="swam-eyebrow-rule" />
-            LIVE DEVELOPMENTS
-            <span className="swam-eyebrow-rule" />
-          </div>
-          <h1
-            data-aos="fade-up"
-            data-aos-delay="150"
-            className="swam-display text-white mb-4"
-          >
-            Ongoing{" "}
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
-              Projects
-            </span>
-          </h1>
-          <p
-            data-aos="fade-up"
-            data-aos-delay="250"
-            className="text-slate-300 font-light text-base sm:text-lg max-w-2xl mx-auto"
-          >
-            Explore our signature ongoing landmarks taking shape across the city — built with
-            cutting-edge engineering and timeless architectural distinction.
-          </p>
-        </div>
-      </section>
-
-      {/* Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 sm:mt-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {ongoingProjects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
-      </section>
-    </div>
-  );
-};
+const OngoingProjectsPage = () => (
+  <ProjectListing
+    initialFilter="ongoing"
+    header={{
+      title: "Ongoing",
+      accent: "developments",
+      intro: "Signature landmarks taking shape across Ahmedabad, built with precise engineering and timeless architectural distinction.",
+      backgroundImage: "/Images/SignteImages/1.jpeg",
+      pageName: "Live developments",
+      breadcrumb: [
+        { name: "Home", path: "/" },
+        { name: "Ongoing Projects", path: "/ongoing" },
+      ],
+    }}
+  />
+);
 
 export default OngoingProjectsPage;

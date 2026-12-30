@@ -238,7 +238,7 @@ const NavigationBar = () => {
             : "max-h-0 opacity-0 pointer-events-none invisible"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 pt-4 pb-8 space-y-0">
+        <div className="max-w-7xl mx-auto px-5 pt-2 pb-5 space-y-0">
           {navigationLinks.map((link) => {
             const active = isLinkActive(link);
             const isDropdownOpen = mobileDropdownOpen === link.id;
@@ -249,7 +249,7 @@ const NavigationBar = () => {
                   <Link
                     to={link.path}
                     onClick={() => !link.hasDropdown && setMobileMenuOpen(false)}
-                    className={`block py-3.5 text-[1.6rem] leading-tight transition-colors ${
+                    className={`block py-2.5 text-[1.4rem] leading-tight transition-colors ${
                       active ? "text-white italic" : "text-slate-200 hover:text-gold-200"
                     }`}
                     style={{ fontFamily: "var(--swam-serif)" }}
@@ -275,7 +275,7 @@ const NavigationBar = () => {
 
                 {/* Mobile Submenu Accordion */}
                 {link.hasDropdown && isDropdownOpen && (
-                  <div className="pl-1 pb-4 space-y-0.5">
+                  <div className="pl-1 pb-3 space-y-0">
                     {link.dropdownItems.map((subItem) => (
                       <Link
                         key={subItem.path}
@@ -297,11 +297,11 @@ const NavigationBar = () => {
           })}
 
           {/* Mobile CTA */}
-          <div className="pt-4 mt-2">
+          <div className="pt-3 mt-1">
             <Link
               to="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="swam-btn-primary w-full py-3.5 px-6 text-xs rounded-full"
+              className="swam-btn-primary w-full py-3 px-6 text-xs rounded-full"
             >
               <FiPhoneCall className="w-4 h-4 text-navy-950" />
               <span>Contact Us</span>

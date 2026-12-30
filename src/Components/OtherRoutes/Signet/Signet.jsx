@@ -1,142 +1,110 @@
-import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { FiArrowRight, FiDownload } from "react-icons/fi";
+import CommonHeader from "../CommonHeader/CommonHeader";
+import { ParallaxMedia, Reveal, RevealGroup, RevealItem } from "../../Common/Luxe/Luxe";
 import VideoContainer from "./VideoContainer/VideoContainer";
 import FloorPlans from "./FloorPlans/FloorPlans";
-import { FaDownload, FaSpinner } from "react-icons/fa";
-import ImageReveal from "../../Common/ImageReveal/ImageReveal";
-import AnimatedCounter from "../../Common/AnimatedCounter/AnimatedCounter";
 
-const Signet = () => {
-  const [isDownloading, setIsDownloading] = useState(false);
+const BROCHURE = "/Images/Broucher/Signet Final Brochure.pdf";
 
-  const handleDownload = () => {
-    setIsDownloading(true);
-    setTimeout(() => {
-      const link = document.createElement("a");
-      link.href = "/Images/Broucher/Signet Final Brochure.pdf";
-      link.download = "Signet_Final_Brochure.pdf";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setIsDownloading(false);
-    }, 1500);
-  };
+const FACTS = [
+  { label: "Residences", value: "3 & 4 BHK" },
+  { label: "Amenities", value: "20 curated" },
+  { label: "Location", value: "New Ranip, Ahmedabad" },
+  { label: "Status", value: "Ongoing" },
+];
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+const QUALITIES = [
+  "Expansive private balconies",
+  "Sculptural, light-filled interiors",
+  "Panoramic urban outlooks",
+  "Thoughtfully planned family layouts",
+];
 
-  return (
-    <div className="bg-navy-950 min-h-screen text-white pt-20 sm:pt-24 overflow-x-clip">
-      {/* Hero Banner */}
-      <div className="relative min-h-[42vh] sm:min-h-[55vh] flex items-end pt-16 pb-10 sm:pb-16 overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url('/Images/projectsImages/Image1.jpg')` }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-navy-950/75 to-navy-950/40" />
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/30 to-navy-950/70" />
+const Signet = () => (
+  <>
+    <CommonHeader
+      title="Signet"
+      accent="New Ranip, Ahmedabad"
+      intro="Innovatively designed residences with expansive balconies, where sculptural interiors and panoramic views meet everyday ease."
+      backgroundImage="/Images/projectsImages/Image1.jpg"
+      pageName="Signature residence"
+      breadcrumb={[
+        { name: "Home", path: "/" },
+        { name: "Projects", path: "/projects" },
+        { name: "Signet", path: "/signet" },
+      ]}
+    />
+
+    {/* The residence */}
+    <section className="lx-section lx-glow" style={{ "--glow-x": "86%", "--glow-y": "18%" }}>
+      <div className="lx-container detail-intro">
+        <div className="detail-story">
+          <Reveal className="swam-eyebrow" y={12}>
+            <span className="swam-eyebrow-rule" />
+            The residence
+          </Reveal>
+          <Reveal as="p" className="statement-text detail-statement" delay={0.1}>
+            An elevated sanctuary where <em>sculptural interiors</em>, panoramic views and thoughtfully planned
+            spaces blend comfort, style and everyday ease.
+          </Reveal>
+          <Reveal as="p" className="lx-body" delay={0.18}>
+            Spacious 3 &amp; 4 BHK layouts open onto generous balconies, framed by a calm material palette and
+            twenty curated lifestyle amenities.
+          </Reveal>
         </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div data-aos="fade-up">
-            <div className="swam-eyebrow mb-5">
-              <span className="swam-eyebrow-rule" />
-              SIGNATURE RESIDENCE
-            </div>
-            <h1 className="swam-display swam-display-xl text-white">
-              Signet <br />
-              <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
-                New Ranip, Ahmedabad
-              </span>
-            </h1>
+        <Reveal as="aside" className="detail-sheet lx-glass" delay={0.2}>
+          <dl className="detail-facts">
+            {FACTS.map((f) => (
+              <div key={f.label}>
+                <dt className="lx-label">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="detail-actions">
+            <a href={BROCHURE} download="Signet_Final_Brochure.pdf" className="swam-btn-primary w-full py-3.5 px-6 rounded-full text-xs">
+              <FiDownload className="w-4 h-4" />
+              <span>Download brochure</span>
+            </a>
+            <Link to="/contact" className="swam-btn-secondary w-full py-3.5 px-6 rounded-full text-xs">
+              <span>Book a private visit</span>
+              <FiArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </div>
+        </Reveal>
       </div>
 
-      {/* Overview & Amenities Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 sm:mb-16">
-          <div className="lg:col-span-8">
-            <h2 className="swam-display-sm text-white mb-4">
-              Innovatively Designed Residences with Expansive Balconies
-            </h2>
-            <p className="text-slate-300 font-light text-base sm:text-lg leading-relaxed max-w-3xl">
-              An elevated sanctuary where sculptural interiors, panoramic urban views, and
-              thoughtfully planned spaces seamlessly blend comfort, style, and everyday ease.
-            </p>
-          </div>
-
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="p-5 sm:p-6 rounded-2xl bg-navy-900/90 border border-gold-500/30 flex items-center gap-4 shadow-xl w-full sm:w-auto">
-              <span className="swam-numeral text-5xl sm:text-6xl text-gold-400">
-                <AnimatedCounter target="20" />
-              </span>
-              <span className="text-xs uppercase tracking-widest text-slate-300 font-semibold leading-snug">
-                Curated <br />
-                <span className="text-white">Lifestyle Amenities</span>
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Gallery & Brochure Action */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-5 sm:p-8 rounded-2xl bg-navy-900/80 border border-navy-800 shadow-xl space-y-5">
-              <p className="text-slate-300 font-light text-base leading-relaxed">
-                Experience the calm and elegance of spacious 3 &amp; 4 BHK layouts. Download our
-                complete project specification brochure including unit plans, structure details,
-                and amenity maps.
-              </p>
-
-              <button
-                type="button"
-                onClick={handleDownload}
-                disabled={isDownloading}
-                className="swam-btn-primary w-full py-4 px-6 text-xs sm:text-[13px] rounded-full"
-              >
-                {isDownloading ? (
-                  <>
-                    <FaSpinner className="animate-spin text-navy-950" />
-                    <span>Preparing Brochure...</span>
-                  </>
-                ) : (
-                  <>
-                    <FaDownload className="text-navy-950" />
-                    <span>Download Signet Brochure</span>
-                  </>
-                )}
-              </button>
-            </div>
-
-            <div className="rounded-2xl overflow-hidden border border-navy-800 shadow-xl bg-navy-900">
-              <ImageReveal
-                src="/Images/SignteImages/1.jpeg"
-                alt="Signet Interior Detail"
-                className="w-full h-56 sm:h-72 object-cover"
-              />
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="rounded-2xl overflow-hidden border border-navy-800 shadow-2xl bg-navy-900">
-              <ImageReveal
-                src="/Images/SignteImages/2.jpeg"
-                alt="Signet Luxury Living Room"
-                className="w-full h-[280px] sm:h-[420px] lg:h-[520px] object-cover"
-              />
-            </div>
-          </div>
-        </div>
+      <div className="lx-container">
+        <RevealGroup as="ul" className="detail-highlights" stagger={0.1}>
+          {QUALITIES.map((q, i) => (
+            <RevealItem as="li" key={q}>
+              <span className="lx-num">{String(i + 1).padStart(2, "0")}</span>
+              <span>{q}</span>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </div>
+    </section>
 
-      {/* Drone Video */}
-      <VideoContainer />
+    {/* Interiors */}
+    <section className="lx-section lx-section-tight" aria-label="Signet in pictures">
+      <div className="lx-container signet-spread">
+        <figure className="signet-frame signet-frame-main">
+          <ParallaxMedia src="/Images/projectsImages/HomeCarousal3.jpeg" alt="Signet elevation" className="signet-media" />
+          <figcaption className="lx-label">Elevation · Signet, New Ranip</figcaption>
+        </figure>
+        <figure className="signet-frame signet-frame-side">
+          <ParallaxMedia src="/Images/SignteImages/2.jpeg" alt="Signet landscaped garden court" className="signet-media" />
+          <figcaption className="lx-label">Landscape · Shaded garden court</figcaption>
+        </figure>
+      </div>
+    </section>
 
-      {/* Floor Plans */}
-      <FloorPlans />
-    </div>
-  );
-};
+    <VideoContainer />
+    <FloorPlans />
+  </>
+);
 
 export default Signet;

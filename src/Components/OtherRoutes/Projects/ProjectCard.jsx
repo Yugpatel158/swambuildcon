@@ -1,4 +1,7 @@
+import { forwardRef } from "react";
 import { Link } from "react-router-dom";
+import { motion as Motion, useReducedMotion } from "framer-motion";
+import { EASE } from "../../Common/Luxe/ease";
 import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
 
 /**
@@ -14,7 +17,8 @@ const displayCase = (text = "") =>
     )
     .join(", ");
 
-export default function ProjectCard({ project, index = 0 }) {
+const ProjectCard = forwardRef(function ProjectCard({ project, index = 0 }, ref) {
+  const reduced = useReducedMotion();
   const detailPath = project.slug === "signet" ? "/signet" : `/projects/${project.slug}`;
   const hasDetails = project.details !== false;
   const ongoing = project.status === "ongoing";
@@ -22,7 +26,15 @@ export default function ProjectCard({ project, index = 0 }) {
   const cardProps = hasDetails ? { to: detailPath } : {};
 
   return (
-    <article data-aos="fade-up" data-aos-delay={(index % 3) * 140}>
+    <Motion.article
+      ref={ref}
+      layout
+      initial={reduced ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.3 } }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.9, ease: EASE, delay: reduced ? 0 : (index % 3) * 0.1 }}
+    >
       <Card className="featured-card" {...cardProps}>
         <div className="featured-media">
           <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
@@ -34,9 +46,7 @@ export default function ProjectCard({ project, index = 0 }) {
             <span className="featured-status-dot" aria-hidden="true" />
             {ongoing ? "Ongoing" : "Completed"}
           </span>
-          <span className="featured-index" aria-hidden={!project.completedYear}>
-            {project.completedYear ?? String(index + 1).padStart(2, "0")}
-          </span>
+          {project.completedYear && <span className="featured-index">{project.completedYear}</span>}
         </div>
 
         <div className="featured-body">
@@ -65,6 +75,8 @@ export default function ProjectCard({ project, index = 0 }) {
           </div>
         </div>
       </Card>
-    </article>
+    </Motion.article>
   );
-}
+});
+
+export default ProjectCard;

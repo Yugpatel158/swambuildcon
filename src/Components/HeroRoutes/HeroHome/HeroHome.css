@@ -37,26 +37,6 @@
 }
 @keyframes heroOrbit { to { --hero-orbit: 360deg; } }
 
-/* Slide progress hairlines */
-.hero-bar {
-  position: relative;
-  display: block;
-  width: 26px;
-  height: 2px;
-  border-radius: 2px;
-  overflow: hidden;
-  background: rgba(255, 255, 255, .28);
-  transition: width .7s cubic-bezier(.22, 1, .36, 1), background-color .4s ease;
-}
-button:hover > .hero-bar { background: rgba(255, 255, 255, .5); }
-.hero-bar.is-active { width: 64px; }
-.hero-bar-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #9fb5cc, #d3dfeb);
-  transform-origin: left;
-}
-
 /* Play ring pulse */
 .hero-play::after {
   content: "";
@@ -71,6 +51,7 @@ button:hover > .hero-bar { background: rgba(255, 255, 255, .5); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-cta::before { animation: none; }
+  .hero-play::after { animation: none; }
 }
 
 /* Right rail */
@@ -78,3 +59,42 @@ button:hover > .hero-bar { background: rgba(255, 255, 255, .5); }
 
 /* ───────── Hero stats ───────── */
 .hero-stats .swam-numeral { text-shadow: 0 4px 24px rgba(5, 10, 18, .55); }
+
+/* ───────── Opening: the footage seen through the SWAM mark ───────── */
+.prologue { position: fixed; inset: 0; z-index: 9998; pointer-events: auto; cursor: default; }
+.prologue-iris { position: absolute; inset: 0; will-change: mask-image; }
+.prologue-veil,
+.prologue-cover { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 47%, #13212f 0%, #0d1824 70%); }
+.prologue-veil {
+  -webkit-mask-image: url("/brand/swam-logo-white.png"), linear-gradient(#000 0 0);
+  mask-image: url("/brand/swam-logo-white.png"), linear-gradient(#000 0 0);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  will-change: mask-size, mask-position, opacity;
+}
+.prologue-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: "Jost", sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .44em;
+  text-transform: uppercase;
+  color: rgba(207, 220, 235, .72);
+}
+.prologue-caption span { margin: 0 .5em; color: rgba(142, 164, 187, .8); }
+/* Platinum tint + soft halo on the letterforms, so they read crisply over any footage */
+.prologue-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/brand/swam-logo-white.png");
+  background-repeat: no-repeat;
+  mix-blend-mode: screen;
+  filter: opacity(.16) drop-shadow(0 0 22px rgba(180, 201, 223, .55));
+}

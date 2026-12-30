@@ -1,64 +1,38 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiPhoneCall } from "react-icons/fi";
+import { FiArrowRight, FiPhone } from "react-icons/fi";
+import { MaskHeading, Reveal } from "../Common/Luxe/Luxe";
 
-const ContactCommon = () => {
-  return (
-    <section className="bg-navy-950 py-14 sm:py-20 lg:py-24 border-t border-navy-850 relative overflow-hidden">
-      {/* Zero-blur ambient lighting */}
-      <div
-        className="absolute top-1/2 left-1/4 -translate-y-1/2 w-96 h-96 pointer-events-none"
-        style={{ background: "radial-gradient(circle, rgba(168,191,214,0.08) 0%, transparent 70%)" }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div
-          data-aos="fade-up"
-          className="relative rounded-3xl bg-gradient-to-r from-navy-900 via-navy-850 to-navy-900 border border-gold-400/25 p-6 sm:p-10 lg:p-16 shadow-2xl overflow-hidden"
-        >
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-300/45 to-transparent"
-          />
-          {/* Decorative radial emblem accent in corner */}
-          <div
-            className="absolute -top-12 -right-12 w-48 h-48 rounded-full pointer-events-none"
-            style={{ background: "radial-gradient(circle, rgba(168,191,214,0.14) 0%, transparent 70%)" }}
-          />
-
-          <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
-              <div className="swam-eyebrow mb-5">
-                <span className="swam-eyebrow-rule" />
-                Private Consultation
-              </div>
-              <h2 className="swam-display text-white">
-                Schedule A Private <br />
-                <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
-                  Site Visit &amp; Floor Plan Tour
-                </span>
-              </h2>
-              <p className="mt-4 text-slate-300 font-light text-base sm:text-lg">
-                Connect with our real estate specialists to book a private site tour, review 3 &amp; 4 BHK
-                floor plans, or explore investment opportunities across SWAM developments.
-              </p>
-            </div>
-
-            <div className="shrink-0 w-full sm:w-auto">
-              <Link
-                to="/contact"
-                className="swam-btn-primary w-full sm:w-auto px-8 py-4 text-xs sm:text-[13px] rounded-full group"
-              >
-                <FiPhoneCall className="w-4 h-4 text-navy-950" />
-                <span>Book a Site Visit</span>
-                <FiArrowRight className="w-4 h-4 text-navy-950 transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+/** Closing invitation: a private consultation, set quietly in the centre of the page */
+const ContactCommon = ({
+  eyebrow = "Private consultation",
+  lines = ["Schedule a private"],
+  accent = "site visit",
+  lead = "Meet our specialists for a private tour, a walkthrough of 3 & 4 BHK floor plans, or a conversation about investing in a SWAM development.",
+}) => (
+  <section className="lx-section invite">
+    <div className="invite-glow" aria-hidden="true" />
+    <div className="lx-container lx-container-narrow invite-inner">
+      <Reveal className="swam-eyebrow" y={12}>
+        <span className="swam-eyebrow-rule" />
+        {eyebrow}
+        <span className="swam-eyebrow-rule" />
+      </Reveal>
+      <MaskHeading lines={lines} accent={accent} className="lx-h-lg" delay={0.08} />
+      <Reveal as="p" className="lx-lead" delay={0.2}>
+        {lead}
+      </Reveal>
+      <Reveal className="invite-actions" delay={0.3}>
+        <Link to="/contact" className="swam-btn-primary px-8 py-4 text-xs sm:text-[12.5px] rounded-full group">
+          <span>Book a site visit</span>
+          <FiArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </Link>
+        <a href="tel:+917927592000" className="swam-btn-secondary px-8 py-4 text-xs sm:text-[12.5px] rounded-full">
+          <FiPhone className="w-4 h-4" />
+          <span>+91 79 2759 2000</span>
+        </a>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default ContactCommon;

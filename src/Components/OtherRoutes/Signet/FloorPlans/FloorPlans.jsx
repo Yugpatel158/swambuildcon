@@ -1,110 +1,160 @@
-import React from "react";
-import { Image } from "antd";
-import { FiZoomIn } from "react-icons/fi";
+import { useCallback, useState } from "react";
+import { AnimatePresence, LayoutGroup, motion as Motion } from "framer-motion";
+import { FiMaximize2 } from "react-icons/fi";
+import Lightbox from "../../../Common/Luxe/Lightbox";
+import { MaskHeading, Reveal } from "../../../Common/Luxe/Luxe";
+import { EASE } from "../../../Common/Luxe/ease";
 
-const planData = [
+const P = "/Images/FloorPlansImage/paper/";
+
+const GROUPS = [
   {
-    id: 1,
-    img: "/Images/FloorPlansImage/groudFloorPlan.png",
-    title: "Ground Floor Plan",
-    type: "Master Plan",
+    id: "residences",
+    label: "Residences",
+    plans: [
+      { img: `${P}3BHKFloorPlanTypeA.jpg`, title: "3 BHK · Type A", type: "Residence" },
+      { img: `${P}3BHKFloorPlanTypeB.jpg`, title: "3 BHK · Type B", type: "Residence" },
+      { img: `${P}3BHKFloorPlanTypeC.jpg`, title: "3 BHK · Type C", type: "Residence" },
+      { img: `${P}4BHKFloorPlan.jpg`, title: "4 BHK", type: "Premium residence" },
+      { img: `${P}4BHKSectionPlan.jpg`, title: "4 BHK · Section", type: "Sectional view" },
+    ],
   },
   {
-    id: 2,
-    img: "/Images/FloorPlansImage/FirstFloorPlan.png",
-    title: "First Floor Plan",
-    type: "Level 1",
-  },
-  {
-    id: 3,
-    img: "/Images/FloorPlansImage/TypicalFloorPlan.png",
-    title: "Typical Floor Plan",
-    type: "Standard Level",
-  },
-  {
-    id: 4,
-    img: "/Images/FloorPlansImage/3BHKFloorPlanTypeA.png",
-    title: "3 BHK - Type A",
-    type: "Residence",
-  },
-  {
-    id: 5,
-    img: "/Images/FloorPlansImage/3BHKFloorPlanTypeB.png",
-    title: "3 BHK - Type B",
-    type: "Residence",
-  },
-  {
-    id: 6,
-    img: "/Images/FloorPlansImage/3BHKFloorPlanTypeC.png",
-    title: "3 BHK - Type C",
-    type: "Residence",
-  },
-  {
-    id: 7,
-    img: "/Images/FloorPlansImage/4BHKFloorPlan.png",
-    title: "4 BHK Luxury",
-    type: "Premium Residence",
-  },
-  {
-    id: 8,
-    img: "/Images/FloorPlansImage/4BHKSectionPlan.png",
-    title: "4 BHK Section Preview",
-    type: "Sectional View",
+    id: "site",
+    label: "Site plans",
+    plans: [
+      { img: `${P}groudFloorPlan.jpg`, title: "Ground floor", type: "Master plan" },
+      { img: `${P}FirstFloorPlan.jpg`, title: "First floor", type: "Level one" },
+      { img: `${P}TypicalFloorPlan.jpg`, title: "Typical floor", type: "Standard level" },
+    ],
   },
 ];
 
+/** Plan viewer: choose a set, pick a plan, enlarge it */
 const FloorPlans = () => {
+  const [groupId, setGroupId] = useState(GROUPS[0].id);
+  const [active, setActive] = useState(0);
+  const [shown, setShown] = useState(null);
+  const close = useCallback(() => setShown(null), []);
+  const group = GROUPS.find((g) => g.id === groupId);
+  const plan = group.plans[active];
+
+  const chooseGroup = (id) => {
+    setGroupId(id);
+    setActive(0);
+  };
+
   return (
-    <section className="py-20 bg-navy-950 border-t border-navy-850">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-14" data-aos="fade-up">
-          <div className="swam-eyebrow mb-5">
-            <span className="swam-eyebrow-rule" />
-            ARCHITECTURAL LAYOUTS
-            <span className="swam-eyebrow-rule" />
+    <section className="lx-section" aria-label="Signet floor plans">
+      <div className="lx-container">
+        <div className="plans-head">
+          <div className="lx-heading">
+            <Reveal className="swam-eyebrow" y={12}>
+              <span className="swam-eyebrow-rule" />
+              Architectural layouts
+            </Reveal>
+            <MaskHeading as="h2" className="lx-h lx-h-md" lines={["Masterfully crafted"]} accent="floor plans" />
           </div>
-          <h2 className="swam-display text-white">
-            Masterfully Crafted Floor Plans
-          </h2>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          <Image.PreviewGroup>
-            {planData.map((plan, index) => (
-              <div
-                key={plan.id}
-                data-aos="fade-up"
-                data-aos-delay={(index % 4) * 100}
-                className="group rounded-2xl bg-navy-900/80 border border-navy-800 hover:border-gold-500/40 p-4 shadow-xl transition-all duration-300 hover:-translate-y-1"
-              >
-                <div className="relative rounded-xl overflow-hidden bg-[#d3dfeb] p-3 flex items-center justify-center min-h-[190px] sm:min-h-[220px]">
-                  <Image
-                    src={plan.img}
-                    alt={plan.title}
-                    className="max-h-48 object-contain"
-                    preview={{
-                      mask: (
-                        <div className="absolute inset-0 bg-navy-950/70 flex items-center justify-center text-gold-400">
-                          <FiZoomIn className="w-7 h-7" />
-                        </div>
-                      ),
-                    }}
-                  />
-                </div>
-
-                <div className="mt-4 px-1">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-gold-400 block mb-0.5">
-                    {plan.type}
-                  </span>
-                  <h3 className="text-base font-bold text-white group-hover:text-gold-300 transition-colors">
-                    {plan.title}
-                  </h3>
-                </div>
+          <Reveal delay={0.15}>
+            <LayoutGroup id="plan-groups">
+              <div className="segmented" role="tablist" aria-label="Plan sets">
+                {GROUPS.map((g) => {
+                  const on = g.id === groupId;
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={on}
+                      className={`segmented-option ${on ? "is-active" : ""}`}
+                      onClick={() => chooseGroup(g.id)}
+                    >
+                      {on && (
+                        <Motion.span
+                          layoutId="plans-thumb"
+                          className="segmented-thumb"
+                          transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                        />
+                      )}
+                      <span className="segmented-label">{g.label}</span>
+                      <span className="segmented-count">{String(g.plans.length).padStart(2, "0")}</span>
+                    </button>
+                  );
+                })}
               </div>
-            ))}
-          </Image.PreviewGroup>
+            </LayoutGroup>
+          </Reveal>
         </div>
+
+        <Reveal className="plans" delay={0.1}>
+          <LayoutGroup id={`plan-list-${groupId}`}>
+            <ol className="plans-list" key={groupId}>
+              {group.plans.map((p, i) => {
+                const on = i === active;
+                return (
+                  <li key={p.img}>
+                    <button
+                      type="button"
+                      className={`plans-item ${on ? "is-active" : ""}`}
+                      aria-pressed={on}
+                      onClick={() => setActive(i)}
+                    >
+                      {on && (
+                        <Motion.span
+                          layoutId="plans-item-glow"
+                          className="plans-item-glow"
+                          transition={{ type: "spring", stiffness: 320, damping: 32 }}
+                        />
+                      )}
+                      <span className="lx-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="plans-item-text">
+                        <span className="plans-item-title">{p.title}</span>
+                        <span className="lx-label">{p.type}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </LayoutGroup>
+
+          <div className="plans-stage lx-glass">
+            <button type="button" className="plans-sheet" onClick={() => setShown(active)} aria-label={`Enlarge ${plan.title}`}>
+              <AnimatePresence mode="wait" initial={false}>
+                <Motion.img
+                  key={plan.img}
+                  src={plan.img}
+                  alt={`${plan.title} floor plan`}
+                  className="plans-img"
+                  loading="lazy"
+                  initial={{ opacity: 0, scale: 0.985 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 1.01 }}
+                  transition={{ duration: 0.5, ease: EASE }}
+                />
+              </AnimatePresence>
+              <span className="mosaic-zoom plans-zoom" aria-hidden="true">
+                <FiMaximize2 className="w-4 h-4" />
+              </span>
+            </button>
+            <div className="plans-meta">
+              <span className="plans-meta-title">{plan.title}</span>
+              <span className="lx-label">
+                {String(active + 1).padStart(2, "0")} / {String(group.plans.length).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+        </Reveal>
       </div>
+
+      <Lightbox
+        images={group.plans.map((p) => p.img)}
+        index={shown}
+        onIndex={setShown}
+        onClose={close}
+        title="Signet floor plans"
+      />
     </section>
   );
 };

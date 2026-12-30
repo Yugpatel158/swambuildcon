@@ -23,6 +23,7 @@ import Loader from "./Components/Loader/Loader";
 import { projectsData } from "./Components/OtherRoutes/Projects/projectsData";
 import { useLightSurface } from "./hooks/useLightSurface";
 import { RouteReadyContext } from "./hooks/routeReady";
+import { claimPrologue } from "./hooks/prologue";
 import { scrollToTopInstant, setScrollLocked, useSmoothScroll } from "./hooks/smoothScroll";
 
 const ROUTE_PAGE_NAMES = {
@@ -56,8 +57,10 @@ let hasShownInitialSplash = false;
 
 function RouteExperience({ children, pageName }) {
   const reduced = useReducedMotion();
-  const [loading, setLoading] = useState(!reduced);
-  const [splashDuration] = useState(() => (hasShownInitialSplash ? 850 : 1550));
+  /* A visit that starts on the home page opens with the hero's own SWAM-mark prologue instead */
+  const [prologue] = useState(() => !reduced && claimPrologue(window.location.pathname));
+  const [loading, setLoading] = useState(!reduced && !prologue);
+  const [splashDuration] = useState(() => (hasShownInitialSplash ? 1100 : 1800));
   const showLoader = loading && !reduced;
 
   useLayoutEffect(() => {
@@ -65,9 +68,10 @@ function RouteExperience({ children, pageName }) {
   }, []);
   /* No scrolling underneath the splash; glide resumes as the page is revealed */
   useEffect(() => {
+    if (prologue) return undefined; /* the prologue holds its own lock */
     setScrollLocked(showLoader);
     return () => setScrollLocked(false);
-  }, [showLoader]);
+  }, [showLoader, prologue]);
   useEffect(() => {
     if (reduced) {
       hasShownInitialSplash = true;

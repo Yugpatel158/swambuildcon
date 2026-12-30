@@ -11,10 +11,12 @@ import {
 } from "framer-motion";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiPlay, FiX } from "react-icons/fi";
+import { setScrollLocked } from "../../../hooks/smoothScroll";
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { useRouteReady } from "../../../hooks/routeReady";
-import { setScrollLocked } from "../../../hooks/smoothScroll";
 import HeroStats from "./HeroStats";
+import Prologue from "./Prologue";
+import { finishPrologue, prologuePending } from "../../../hooks/prologue";
 import "./HeroHome.css";
 
 /* One HD (1080p) drone-style flyover per project, played in order; 720p versions for phones */
@@ -163,7 +165,13 @@ function Magnetic({ children, disabled }) {
 
 const HeroHome = () => {
   const reduced = useReducedMotion();
-  const ready = useRouteReady();
+  const routeReady = useRouteReady();
+  /* First visit to the home page: the SWAM-mark opening replaces the splash and the aperture */
+  const [withPrologue] = useState(() => !reduced && prologuePending());
+  const [prologueOpen, setPrologueOpen] = useState(withPrologue);
+  const [revealed, setRevealed] = useState(!withPrologue);
+  const [videoOpen, setVideoOpen] = useState(false);
+  const ready = routeReady && revealed;
   const sectionRef = useRef(null);
   const videosRef = useRef([]);
   const registerVideo = useCallback((i, el) => {
@@ -171,12 +179,11 @@ const HeroHome = () => {
   }, []);
   const [index, setIndex] = useState(0);
   const [settled, setSettled] = useState(0);
-  const [videoOpen, setVideoOpen] = useState(false);
   const [isSmall] = useState(() => typeof window !== "undefined" && window.innerWidth < 768);
   const frameMax = isSmall ? 10 : 22;
   const clip = heroClips[index];
   const transitioning = settled !== index;
-  const playing = ready && !reduced && !videoOpen;
+  const playing = routeReady && !reduced && !videoOpen;
   const nextIndex = (index + 1) % heroClips.length;
 
   const roleOf = (i) => (i === index ? "active" : transitioning && i === settled ? "outgoing" : "idle");
@@ -188,9 +195,6 @@ const HeroHome = () => {
   const frameInset = useTransform(scrollYProgress, [0.04, 0.42], [0, frameMax]);
   const frameRadius = useTransform(scrollYProgress, [0.04, 0.42], [0, 28]);
   const frameClip = useMotionTemplate`inset(${frameInset}px round ${frameRadius}px)`;
-
-  /* Progress of the clip on screen, read from the video itself */
-  const barFill = useMotionValue(reduced ? 1 : 0);
 
   /* Cursor spotlight (desktop mouse only); the footage itself stays still */
   const handlePointerMove = (e) => {
@@ -212,13 +216,11 @@ const HeroHome = () => {
     if (!playing) return undefined;
     let raf = 0;
     let fired = false;
-    barFill.set(0);
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const v = videosRef.current[index];
       if (!v || !Number.isFinite(v.duration) || v.duration <= 0) return;
       const progress = Math.min(1, v.currentTime / Math.max(2, v.duration - LEAD_S));
-      barFill.set(progress);
       if (progress >= 1 && !fired) {
         fired = true;
         setIndex((i) => (i + 1) % heroClips.length);
@@ -226,30 +228,21 @@ const HeroHome = () => {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [index, playing, barFill]);
+  }, [index, playing]);
 
   /* Film modal: Escape to close + scroll lock */
   useEffect(() => {
     if (!videoOpen) return undefined;
     const onKey = (e) => e.key === "Escape" && setVideoOpen(false);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     setScrollLocked(true);
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
       setScrollLocked(false);
       window.removeEventListener("keydown", onKey);
     };
   }, [videoOpen]);
 
-  const goTo = (i) => {
-    if (i === index) return;
-    if (transitioning) setSettled(index);
-    setIndex(i);
-  };
-
-  const introDelay = (d) => ({ duration: 1.1, ease: EASE, delay: d });
+  const introDelay = (d) => ({ duration: 1.1, ease: EASE, delay: withPrologue ? Math.max(0.15, d - 1) : d });
 
   return (
     <>
@@ -265,7 +258,7 @@ const HeroHome = () => {
           {/* Opening aperture */}
           <Motion.div
             className="absolute inset-0"
-            initial={reduced ? false : { clipPath: "inset(0% 50% 0% 50%)" }}
+            initial={reduced || withPrologue ? false : { clipPath: "inset(0% 50% 0% 50%)" }}
             animate={ready ? { clipPath: "inset(0% 0% 0% 0%)" } : undefined}
             transition={{ duration: 1.7, ease: SHUTTER_EASE, delay: 0.1 }}
           >
@@ -287,17 +280,24 @@ const HeroHome = () => {
             })}
           </Motion.div>
 
-          {/* ── Cinematic grading ── */}
-          <div className="absolute inset-x-0 bottom-0 h-[55%] pointer-events-none bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />
-          <div className="absolute inset-x-0 top-0 h-48 pointer-events-none bg-gradient-to-b from-navy-950/75 to-transparent" />
-          <div className="hero-vignette absolute inset-0 pointer-events-none" />
+          {/* ── Cinematic grading (held back during the opening so the footage reads clearly in the mark) ── */}
+          <Motion.div
+            className="absolute inset-0 pointer-events-none"
+            initial={withPrologue ? { opacity: 0 } : false}
+            animate={{ opacity: revealed ? 1 : 0 }}
+            transition={{ duration: 1.4, ease: EASE }}
+          >
+            <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-navy-950/75 to-transparent" />
+            <div className="hero-vignette absolute inset-0" />
+            <div className="hero-grain absolute inset-0" />
+          </Motion.div>
           <div className="hero-spotlight absolute inset-0 pointer-events-none" aria-hidden="true" />
-          <div className="hero-grain absolute inset-0 pointer-events-none" />
 
         </Motion.div>
 
         <div className="relative z-10 w-full">
-          {/* ── First fold (100vh): CTAs + clip progress ── */}
+          {/* ── First fold (100vh): the two CTAs ── */}
           <Motion.div
             className="min-h-[100svh] w-full flex flex-col justify-end pt-28 pb-10 sm:pb-14"
             style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
@@ -336,39 +336,15 @@ const HeroHome = () => {
                   onClick={() => setVideoOpen(true)}
                   className="swam-btn-secondary flex-1 min-h-[56px] py-3 pl-2 pr-7 text-xs sm:text-[12.5px] rounded-full group justify-start sm:justify-center"
                 >
-                  <span className="hero-play relative w-10 h-10 shrink-0 rounded-full border border-gold-300/45 text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-white group-hover:text-navy-950">
+                  <span className="hero-play relative w-10 h-10 shrink-0 rounded-full border border-gold-300/45 text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-[#d3dfeb] group-hover:text-navy-950">
                     <FiPlay className="w-3.5 h-3.5 ml-0.5" />
                   </span>
-                  <span>Watch Drone Tour</span>
+                  <span>Explore Drone Tour</span>
                 </button>
               </Magnetic>
+
             </Motion.div>
 
-            {/* Clip progress — hairline bars only */}
-            <Motion.div
-              className="mt-7 sm:mt-9 flex items-center justify-center gap-2"
-              role="tablist"
-              aria-label="Choose a project"
-              initial={reduced ? false : { opacity: 0 }}
-              animate={ready ? { opacity: 1 } : undefined}
-              transition={introDelay(1.5)}
-            >
-              {heroClips.map((c, i) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-label={`Show ${c.title}`}
-                  onClick={() => goTo(i)}
-                  className="py-3 px-0.5"
-                >
-                  <span className={`hero-bar ${i === index ? "is-active" : ""}`}>
-                    {i === index && <Motion.span className="hero-bar-fill" style={{ scaleX: barFill }} />}
-                  </span>
-                </button>
-              ))}
-            </Motion.div>
           </Motion.div>
 
           {/* ── Below the fold: stats on the footage ── */}
@@ -411,7 +387,7 @@ const HeroHome = () => {
       <AnimatePresence>
         {videoOpen && (
           <Motion.div
-            className="fixed inset-0 z-[70] bg-navy-950/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-10"
+            className="fixed inset-0 z-[1000] bg-navy-950/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-10"
             role="dialog"
             aria-modal="true"
             aria-label="SWAM drone film"
@@ -432,7 +408,7 @@ const HeroHome = () => {
               <FiX className="w-5 h-5" />
             </button>
             <Motion.div
-              className="relative max-w-6xl w-full rounded-2xl overflow-hidden border border-gold-400/25 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] bg-black"
+              className="relative max-w-6xl w-full rounded-2xl overflow-hidden border border-[#b4c9df]/25 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] bg-navy-950"
               onClick={(e) => e.stopPropagation()}
               initial={{ opacity: 0, y: 30, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -441,12 +417,23 @@ const HeroHome = () => {
             >
               <video className="w-full aspect-video object-cover" autoPlay controls playsInline>
                 <source src="/Images/DroneVideo/SIGNETDroneVideo.mp4" type="video/mp4" />
-                Your browser does not support HTML5 video.
               </video>
             </Motion.div>
           </Motion.div>
         )}
       </AnimatePresence>
+
+      {prologueOpen && (
+        <Prologue
+          onReveal={() => setRevealed(true)}
+          onDone={() => {
+            finishPrologue();
+            setRevealed(true);
+            setPrologueOpen(false);
+          }}
+        />
+      )}
+
     </>
   );
 };

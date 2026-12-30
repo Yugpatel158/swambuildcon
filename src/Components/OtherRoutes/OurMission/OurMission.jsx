@@ -1,62 +1,35 @@
-import React from "react";
-import ImageReveal from "../../Common/ImageReveal/ImageReveal";
+import { MaskHeading, ParallaxMedia, Reveal } from "../../Common/Luxe/Luxe";
 
-const OurMission = () => {
-  return (
-    <section className="editorial-light py-16 sm:py-20 lg:py-28 bg-navy-900/40 border-t border-navy-850 overflow-x-clip">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Image */}
-          <div className="lg:col-span-6 order-2 lg:order-1" data-aos="fade-right">
-            <div className="relative rounded-2xl overflow-hidden border border-navy-800 shadow-2xl bg-navy-900 group">
-              <ImageReveal
-                src="https://images.unsplash.com/photo-1758448511648-d7d8e1993c3f?q=80&w=1480&auto=format&fit=crop"
-                alt="SWAM Mission & Craftsmanship"
-                className="w-full h-[280px] sm:h-[400px] lg:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent pointer-events-none" />
-            </div>
-          </div>
-
-          {/* Right Text */}
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <div
-              data-aos="fade-up"
-              className="swam-eyebrow mb-5"
-            >
-              <span className="swam-eyebrow-rule" />
-              OUR MISSION
-            </div>
-
-            <h2
-              data-aos="fade-up"
-              data-aos-delay="150"
-              className="swam-display text-white mb-6"
-            >
-              Innovative Real Estate. <br />
-              <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-[#d3dfeb] via-gold-200 to-gold-400">
-                Lasting Value.
-              </span>
-            </h2>
-
-            <div className="space-y-4 text-slate-300 font-light text-base sm:text-lg leading-relaxed mb-6">
-              <p>
-                At SWAM Buildcon, our mission is to create exceptional living and commercial spaces
-                that stand the test of time. We are committed to delivering high-quality, innovative,
-                and sustainable real estate solutions that enhance the lives of our clients and
-                communities.
-              </p>
-              <p>
-                With a rigorous focus on integrity, craftsmanship, and customer satisfaction, we strive
-                to provide unparalleled experiences for every person we serve, setting new benchmarks
-                in urban residential planning.
-              </p>
-            </div>
-          </div>
-        </div>
+/** About · Mission: imagery left, copy right (mirrors Vision) */
+const OurMission = () => (
+  <section className="lx-section lx-section-deep lx-glow" style={{ "--glow-x": "8%", "--glow-y": "60%" }}>
+    <div className="lx-container split split-reverse">
+      <ParallaxMedia
+        src="/Img/Swam symphony  Dhruvin sir_page-0004.jpg"
+        alt="Swam Symphony rising above landscaped grounds"
+        className="split-media"
+        strength={7}
+        radius={22}
+      />
+      <div className="split-copy">
+        <Reveal className="swam-eyebrow" y={12}>
+          <span className="swam-eyebrow-rule" />
+          Our mission
+        </Reveal>
+        <MaskHeading lines={["Innovative real estate."]} accent="Lasting value." className="lx-h-md" delay={0.08} />
+        <Reveal delay={0.2}>
+          <p className="lx-lead">
+            To create exceptional living and commercial spaces that stand the test of time: high-quality, innovative
+            and sustainable, enhancing the lives of our clients and communities.
+          </p>
+          <p className="lx-body split-body">
+            With a rigorous focus on integrity, craftsmanship and customer satisfaction, we set new benchmarks in
+            urban residential planning for every family we serve.
+          </p>
+        </Reveal>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default OurMission;
